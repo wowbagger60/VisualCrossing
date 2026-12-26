@@ -1,0 +1,315 @@
+{
+    "elements": [
+        {
+            "type": "SelectModule",
+            "name": "Source",
+            "caption": "Weather instance",
+            "moduleID": "{F1ED509B-4E00-4439-B59A-319CE5F92147}"
+        },
+        {
+            "type": "ValidationTextBox",
+            "name": "LocationName",
+            "caption": "Location name"
+        },
+        {
+            "type": "Select",
+            "name": "UILanguage",
+            "caption": "Display language",
+            "options": [
+                {
+                    "caption": "Automatic",
+                    "value": "auto"
+                },
+                {
+                    "caption": "Deutsch",
+                    "value": "de"
+                },
+                {
+                    "caption": "English",
+                    "value": "en"
+                },
+                {
+                    "caption": "Français",
+                    "value": "fr"
+                },
+                {
+                    "caption": "Português (Brasil)",
+                    "value": "pt"
+                }
+            ]
+        },
+        {
+            "type": "SelectVariable",
+            "name": "LanguageID",
+            "caption": "Language variable (string)"
+        },
+        {
+            "type": "SelectInstance",
+            "name": "TranslatorID",
+            "caption": "TextTranslator (optional)"
+        },
+        {
+            "type": "Label",
+            "caption": "Optional translation sends weather and alert texts to the configured service."
+        },
+        {
+            "type": "Select",
+            "name": "Landscape",
+            "caption": "Landscape",
+            "options": [
+                {
+                    "caption": "Sea / Hills",
+                    "value": "sea"
+                },
+                {
+                    "caption": "Mountains",
+                    "value": "mountains"
+                },
+                {
+                    "caption": "Forest",
+                    "value": "forest"
+                },
+                {
+                    "caption": "Neutral",
+                    "value": "neutral"
+                }
+            ]
+        },
+        {
+            "type": "Select",
+            "name": "SceneMode",
+            "caption": "Background",
+            "options": [
+                {
+                    "caption": "Static",
+                    "value": "static"
+                },
+                {
+                    "caption": "Weather-dependent",
+                    "value": "weather"
+                },
+                {
+                    "caption": "Animated",
+                    "value": "animated"
+                }
+            ]
+        },
+        {
+            "type": "CheckBox",
+            "name": "ShowFeelsLike",
+            "caption": "Feels like in hourly charts"
+        },
+        {
+            "type": "NumberSpinner",
+            "name": "MaxAge",
+            "caption": "Maximum age in minutes (0 disables check)",
+            "minimum": 0,
+            "maximum": 10080
+        },
+        {
+            "type": "ExpansionPanel",
+            "caption": "Local weather station",
+            "items": [
+                {
+                    "type": "Label",
+                    "caption": "Optional numeric variables. Use the units shown."
+                },
+                {
+                    "type": "SelectVariable",
+                    "name": "Local_temp",
+                    "caption": "Temperature (°C)"
+                },
+                {
+                    "type": "SelectVariable",
+                    "name": "Local_feelslike",
+                    "caption": "Feels like (°C)"
+                },
+                {
+                    "type": "SelectVariable",
+                    "name": "Local_humidity",
+                    "caption": "Relative humidity (%)"
+                },
+                {
+                    "type": "SelectVariable",
+                    "name": "Local_dew",
+                    "caption": "Dew point (°C)"
+                },
+                {
+                    "type": "SelectVariable",
+                    "name": "Local_precip",
+                    "caption": "Rain rate (mm/h)"
+                },
+                {
+                    "type": "SelectVariable",
+                    "name": "Local_windspeed",
+                    "caption": "Wind speed (km/h)"
+                },
+                {
+                    "type": "SelectVariable",
+                    "name": "Local_windgust",
+                    "caption": "Gusts (km/h)"
+                },
+                {
+                    "type": "SelectVariable",
+                    "name": "Local_winddir",
+                    "caption": "Wind direction (°)"
+                },
+                {
+                    "type": "SelectVariable",
+                    "name": "Local_pressure",
+                    "caption": "Pressure (hPa)"
+                },
+                {
+                    "type": "SelectVariable",
+                    "name": "Local_visibility",
+                    "caption": "Visibility (km)"
+                },
+                {
+                    "type": "SelectVariable",
+                    "name": "Local_cloudcover",
+                    "caption": "Cloud cover (%)"
+                },
+                {
+                    "type": "SelectVariable",
+                    "name": "Local_uvindex",
+                    "caption": "UV index"
+                },
+                {
+                    "type": "SelectVariable",
+                    "name": "Local_solarradiation",
+                    "caption": "Solar radiation (W/m²)"
+                },
+                {
+                    "type": "SelectVariable",
+                    "name": "Local_solarenergy",
+                    "caption": "Solar energy (MJ/m²)"
+                }
+            ]
+        },
+        {
+            "type": "ExpansionPanel",
+            "caption": "Click targets (current weather)",
+            "items": [
+                {
+                    "type": "Label",
+                    "caption": "Scripts and links to scripts execute on click. Other objects open in the visualization."
+                },
+                {
+                    "type": "SelectObject",
+                    "name": "Target_temp",
+                    "caption": "Temperature (°C)"
+                },
+                {
+                    "type": "SelectObject",
+                    "name": "Target_feelslike",
+                    "caption": "Feels like (°C)"
+                },
+                {
+                    "type": "SelectObject",
+                    "name": "Target_humidity",
+                    "caption": "Relative humidity (%)"
+                },
+                {
+                    "type": "SelectObject",
+                    "name": "Target_dew",
+                    "caption": "Dew point (°C)"
+                },
+                {
+                    "type": "SelectObject",
+                    "name": "Target_precip",
+                    "caption": "Precipitation"
+                },
+                {
+                    "type": "SelectObject",
+                    "name": "Target_windspeed",
+                    "caption": "Wind"
+                },
+                {
+                    "type": "SelectObject",
+                    "name": "Target_windgust",
+                    "caption": "Gusts (km/h)"
+                },
+                {
+                    "type": "SelectObject",
+                    "name": "Target_pressure",
+                    "caption": "Pressure (hPa)"
+                },
+                {
+                    "type": "SelectObject",
+                    "name": "Target_visibility",
+                    "caption": "Visibility (km)"
+                },
+                {
+                    "type": "SelectObject",
+                    "name": "Target_cloudcover",
+                    "caption": "Cloud cover (%)"
+                },
+                {
+                    "type": "SelectObject",
+                    "name": "Target_uvindex",
+                    "caption": "UV index"
+                },
+                {
+                    "type": "SelectObject",
+                    "name": "Target_solarradiation",
+                    "caption": "Solar radiation (W/m²)"
+                },
+                {
+                    "type": "SelectObject",
+                    "name": "Target_solarenergy",
+                    "caption": "Solar energy (MJ/m²)"
+                }
+            ]
+        },
+        {
+            "type": "ExpansionPanel",
+            "caption": "Tides",
+            "items": [
+                {
+                    "type": "CheckBox",
+                    "name": "ShowTides",
+                    "caption": "Show tides"
+                },
+                {
+                    "type": "SelectVariable",
+                    "name": "TidesID",
+                    "caption": "Extremes (JSON string)"
+                },
+                {
+                    "type": "CheckBox",
+                    "name": "ShowTidesCurrent",
+                    "caption": "Current tides"
+                },
+                {
+                    "type": "CheckBox",
+                    "name": "ShowTideChart",
+                    "caption": "Tide curve"
+                },
+                {
+                    "type": "CheckBox",
+                    "name": "ShowTideHeights",
+                    "caption": "Tide heights"
+                }
+            ]
+        }
+    ],
+    "actions": [
+        {
+            "type": "Button",
+            "caption": "Update display",
+            "onClick": "VISV_Refresh($id);"
+        }
+    ],
+    "status": [
+        {
+            "code": 201,
+            "icon": "error",
+            "caption": "Select a VisualCrossing instance"
+        },
+        {
+            "code": 202,
+            "icon": "inactive",
+            "caption": "Waiting for weather data"
+        }
+    ]
+}

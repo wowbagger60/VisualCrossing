@@ -1,0 +1,43 @@
+# VisualCrossing View · VISV
+
+[English](README.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Português (Brasil)](README.pt.md)
+
+Cassanis Automation · IP-Symcon ≥ 8.1 · 1.0 Beta · Build 12
+
+[VisualCrossing](../README.pt.md) · [VisualCrossing](../VisualCrossing/README.pt.md)
+
+## Configuração
+
+Crie **VisualCrossing View**, selecione a instância VISC, informe o nome do local se desejar e aplique. Adicione a visualização ao painel. Ela usa as cinco variáveis JSON sem exigir variáveis individuais ou outra chave de API.
+
+## Previsão
+
+Toque no dia para abrir ou fechar a previsão horária completa. Deslize na horizontal e toque na hora para ver detalhes. A linha vertical tracejada indica a hora local e a curva tracejada mostra a sensação térmica. O raio a partir de 70 pontos indica potencial de tempestade. Toque no símbolo laranja para ler os alertas.
+
+O Symcon controla o tema claro ou escuro. Configure a paisagem, a exibição estática ou animada, a curva de sensação térmica e as marés na instância.
+
+## Idiomas
+
+Associe uma variável de texto com `de`, `en`, `fr` ou `pt` (Brasil). A escolha vale para todos os clientes da visualização. Valores inválidos usam o idioma configurado. Para grupos independentes, crie visualizações separadas com a mesma VISC.
+
+Rótulos e termos comuns são traduzidos localmente. Se os idiomas diferirem, o TextTranslator opcional pode enviar descrições, termos desconhecidos e alertas ao serviço configurado, que pode cobrar pela tradução. O original permanece até chegar a tradução do cache ou do serviço. A troca de idioma não gera outra consulta meteorológica.
+
+[TextTranslator](https://github.com/wowbagger60/TextTranslator)
+
+## Estação e destinos
+
+Associe sensores numéricos nas unidades indicadas. Apenas as condições atuais mudam. Use mm/h para chuva. O ponto de orvalho medido tem prioridade, seguido do cálculo pela temperatura e umidade locais e do valor do fornecedor. Se os dados voltarem ao fornecedor, confira `VariableUpdated`. O limite padrão é de 30 minutos. Zero desativa a verificação de idade.
+
+O toque executa scripts, inclusive por link. Outros destinos abrem com `openObject`. Confira o acesso de hóspedes. 1 = sem destino, 0 = raiz.
+
+## Marés
+
+Associe uma string JSON atualizada externamente. Use segundos Unix, maré alta (1) ou baixa (0) e metros em relação ao nível de referência da fonte. A curva estimada liga extremos opostos separados por menos de nove horas.
+
+```json
+[{"time":1798275420,"type":1,"height":0.81},{"time":1798297740,"type":0,"height":-0.7}]
+```
+
+## Estado
+
+102 pronto · 201 verificar a origem · 202 aguardando dados completos. `VISV_Refresh($id)` atualiza a visualização com dados locais.

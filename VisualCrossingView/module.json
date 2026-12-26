@@ -1,0 +1,14 @@
+{
+    "id": "{7806ABDC-C0AB-45EF-B924-30A92CC926D8}",
+    "name": "VisualCrossingView",
+    "type": 3,
+    "vendor": "Cassanis Automation",
+    "aliases": [
+        "Visual Crossing View"
+    ],
+    "parentRequirements": [],
+    "childRequirements": [],
+    "implemented": [],
+    "prefix": "VISV",
+    "url": "https://www.cassanisautomation.fr"
+}

@@ -1,0 +1,224 @@
+[
+    [
+        "Klar",
+        "Clear",
+        "Dégagé|Clair|Ciel dégagé",
+        "Céu limpo|Limpo|Claro"
+    ],
+    [
+        "Teilweise bewölkt",
+        "Partially cloudy|Partly cloudy",
+        "Partiellement nuageux",
+        "Parcialmente nublado|Parcialmente nebuloso"
+    ],
+    [
+        "Bedeckt",
+        "Overcast",
+        "Couvert",
+        "Encoberto"
+    ],
+    [
+        "Bewölkt",
+        "Cloudy",
+        "Nuageux",
+        "Nublado"
+    ],
+    [
+        "Regen",
+        "Rain",
+        "Pluie",
+        "Chuva"
+    ],
+    [
+        "Leichter Regen",
+        "Light rain",
+        "Pluie légère",
+        "Chuva fraca"
+    ],
+    [
+        "Starker Regen",
+        "Heavy rain",
+        "Forte pluie",
+        "Chuva forte"
+    ],
+    [
+        "Regenschauer",
+        "Rain showers",
+        "Averses",
+        "Pancadas de chuva"
+    ],
+    [
+        "Nieselregen",
+        "Drizzle",
+        "Bruine",
+        "Garoa"
+    ],
+    [
+        "Leichter Nieselregen",
+        "Light drizzle",
+        "Bruine légère",
+        "Garoa fraca"
+    ],
+    [
+        "Starker Nieselregen",
+        "Heavy drizzle",
+        "Bruine forte",
+        "Garoa forte"
+    ],
+    [
+        "Gefrierender Regen",
+        "Freezing rain",
+        "Pluie verglaçante",
+        "Chuva congelante"
+    ],
+    [
+        "Gefrierender Nieselregen",
+        "Freezing drizzle",
+        "Bruine verglaçante",
+        "Garoa congelante"
+    ],
+    [
+        "Schnee|Schneefall",
+        "Snow",
+        "Neige",
+        "Neve"
+    ],
+    [
+        "Leichter Schneefall|Leichter Schnee",
+        "Light snow",
+        "Neige faible",
+        "Neve fraca"
+    ],
+    [
+        "Starker Schneefall|Starker Schnee",
+        "Heavy snow",
+        "Neige forte",
+        "Neve forte"
+    ],
+    [
+        "Schneeschauer",
+        "Snow showers",
+        "Averses de neige",
+        "Pancadas de neve"
+    ],
+    [
+        "Schneeregen",
+        "Rain and snow",
+        "Pluie et neige",
+        "Chuva e neve"
+    ],
+    [
+        "Schneetreiben",
+        "Blowing snow",
+        "Poudrerie",
+        "Neve soprada pelo vento"
+    ],
+    [
+        "Eis",
+        "Ice",
+        "Glace",
+        "Gelo"
+    ],
+    [
+        "Eiskörner",
+        "Ice pellets",
+        "Granules de glace",
+        "Grãos de gelo"
+    ],
+    [
+        "Hagel",
+        "Hail",
+        "Grêle",
+        "Granizo"
+    ],
+    [
+        "Nebel",
+        "Fog",
+        "Brouillard",
+        "Nevoeiro"
+    ],
+    [
+        "Gefrierender Nebel",
+        "Freezing fog",
+        "Brouillard givrant",
+        "Nevoeiro congelante"
+    ],
+    [
+        "Dunst",
+        "Haze",
+        "Brume sèche",
+        "Névoa seca"
+    ],
+    [
+        "Feuchter Dunst",
+        "Mist",
+        "Brume",
+        "Névoa"
+    ],
+    [
+        "Rauch",
+        "Smoke",
+        "Fumée",
+        "Fumaça"
+    ],
+    [
+        "Gewitter",
+        "Thunderstorm",
+        "Orage",
+        "Tempestade"
+    ],
+    [
+        "Blitze",
+        "Lightning",
+        "Éclairs",
+        "Relâmpagos"
+    ],
+    [
+        "Donner",
+        "Thunder",
+        "Tonnerre",
+        "Trovão"
+    ],
+    [
+        "Wind",
+        "Wind",
+        "Vent",
+        "Vento"
+    ],
+    [
+        "Windig",
+        "Windy",
+        "Venteux",
+        "Ventoso"
+    ],
+    [
+        "Starker Wind",
+        "Strong wind",
+        "Vent fort",
+        "Vento forte"
+    ],
+    [
+        "Sturmböen",
+        "Squalls",
+        "Rafales",
+        "Rajadas"
+    ],
+    [
+        "Tornado",
+        "Tornado",
+        "Tornade",
+        "Tornado"
+    ],
+    [
+        "Staubsturm",
+        "Duststorm",
+        "Tempête de poussière",
+        "Tempestade de poeira"
+    ],
+    [
+        "Sandsturm",
+        "Sandstorm",
+        "Tempête de sable",
+        "Tempestade de areia"
+    ]
+]

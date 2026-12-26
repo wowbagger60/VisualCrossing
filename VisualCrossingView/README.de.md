@@ -1,0 +1,43 @@
+# VisualCrossing View · VISV
+
+[English](README.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Português (Brasil)](README.pt.md)
+
+Cassanis Automation · IP-Symcon ≥ 8.1 · 1.0 Beta · Build 12
+
+[VisualCrossing](../README.de.md) · [VisualCrossing](../VisualCrossing/README.de.md)
+
+## Einrichtung
+
+**VisualCrossing View** anlegen, VISC-Instanz auswählen, optional Ortsnamen eintragen und übernehmen. View zur Kachelvisualisierung hinzufügen. Sie liest die fünf JSON-Variablen und benötigt weder Einzelvariablen noch einen zweiten API-Schlüssel.
+
+## Vorhersage
+
+Tageszeile antippen, um vollständige Stundenprognosen ein- oder auszuklappen. Horizontal scrollen und für Details eine Stunde antippen. Die vertikale Strichlinie zeigt die Ortszeit, die gestrichelte Temperaturkurve den gefühlten Wert. Ein Blitz ab 70 Punkten steht für Gewitterpotenzial. Warnungen über das orange Warnsymbol öffnen.
+
+Symcon steuert das Hell- und Dunkeldesign. Landschaft, Standbild oder Animation, gefühlte Temperaturkurve und Gezeiten in der Instanz einstellen.
+
+## Sprachen
+
+Stringvariable mit `de`, `en`, `fr` oder `pt` (Brasilien) zuweisen. Die Auswahl gilt für alle Clients dieser View. Ungültige Werte führen zur konfigurierten Sprache zurück. Für unabhängige Gruppen eigene Views mit derselben VISC-Instanz anlegen.
+
+Beschriftungen und geläufige Wetterbegriffe werden lokal übersetzt. Bei abweichender Sprache kann der optionale TextTranslator Beschreibungen, unbekannte Begriffe und Warnungen an seinen konfigurierten Dienst übermitteln. Dabei können Kosten entstehen. Bis eine Übersetzung aus dem Cache oder vom Dienst eintrifft, bleibt das Original sichtbar. Ein Sprachwechsel benötigt keinen weiteren Wetterabruf.
+
+[TextTranslator](https://github.com/wowbagger60/TextTranslator)
+
+## Wetterstation und Klickziele
+
+Numerische Sensoren in den angegebenen Einheiten wählen. Nur das aktuelle Wetter ändert sich. Regenrate in mm/h zuweisen. Beim Taupunkt hat die Messung Vorrang, danach folgen die Berechnung aus lokaler Temperatur und Luftfeuchte und zuletzt der Anbieterwert. Bei Rückfall auf Anbieterdaten `VariableUpdated` prüfen. Die Altersgrenze beträgt standardmässig 30 Minuten. Null deaktiviert die Altersprüfung.
+
+Antippen eines konfigurierten Werts führt Skripte und verlinkte Skripte aus. Andere Ziele öffnen sich über `openObject`. Gastzugriff prüfen. 1 = kein Ziel, 0 = Stammverzeichnis.
+
+## Gezeiten
+
+Extern aktualisierte JSON-Stringvariable zuweisen. Unix-Sekunden, Hochwasser (1) oder Niedrigwasser (0) und Meter relativ zum Bezugsniveau der Quelle verwenden. Die geschätzte Kurve verbindet gegensätzliche Extrema mit weniger als neun Stunden Abstand.
+
+```json
+[{"time":1798275420,"type":1,"height":0.81},{"time":1798297740,"type":0,"height":-0.7}]
+```
+
+## Status
+
+102 bereit · 201 Quellinstanz prüfen · 202 wartet auf vollständige Daten. `VISV_Refresh($id)` aktualisiert die View aus lokalen Daten.

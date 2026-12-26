@@ -1,0 +1,43 @@
+# VisualCrossing View · VISV
+
+[English](README.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Português (Brasil)](README.pt.md)
+
+Cassanis Automation · IP-Symcon ≥ 8.1 · 1.0 Beta · Build 12
+
+[VisualCrossing](../README.md) · [VisualCrossing](../VisualCrossing/README.md)
+
+## Setup
+
+Create **VisualCrossing View**, select the VISC instance, optionally enter a location name and apply. Add the view to the tile visualization. It reads the five JSON variables. No individual variables or second API key are required.
+
+## Forecast
+
+Tap a day to toggle a complete hourly forecast. Scroll horizontally and tap an hour for details. The vertical dashed line tracks local time. The dashed temperature curve shows how it feels. A lightning badge from 70 points indicates thunderstorm potential. Open the orange warning symbol for actual alerts.
+
+Symcon controls light and dark mode. Configure the landscape, static or animated weather, feels-like curve and tides in the instance.
+
+## Languages
+
+Assign a string variable containing `de`, `en`, `fr` or `pt` (Brazil). All clients of this View share it. Invalid values use the configured language. For independent groups, create separate views linked to the same VISC.
+
+Labels and common conditions use local translations. If languages differ, optional TextTranslator can send descriptions, unknown terms and warnings to its configured service, which may charge for translation. The original appears until a cached or new translation arrives. Changing languages requires no new weather request.
+
+[TextTranslator](https://github.com/wowbagger60/TextTranslator)
+
+## Weather station and targets
+
+Assign numeric sensors in the units shown. Only current conditions change. Use mm/h for rain. Measured dew point takes priority, followed by calculation from local temperature and humidity, then provider data. Check `VariableUpdated` if readings revert to provider data. The default age limit is 30 minutes. Zero disables the age check.
+
+Tapping a configured value executes scripts, including linked scripts. Other targets open via `openObject`. Review guest access. 1 = unset, 0 = root.
+
+## Tides
+
+Assign an externally updated JSON string. Use Unix seconds, high (1) or low (0) water and metres relative to the source datum. The estimated curve connects opposite extremes less than nine hours apart.
+
+```json
+[{"time":1798275420,"type":1,"height":0.81},{"time":1798297740,"type":0,"height":-0.7}]
+```
+
+## Status
+
+102 ready · 201 check source instance · 202 awaiting complete data. `VISV_Refresh($id)` refreshes the view from local data.

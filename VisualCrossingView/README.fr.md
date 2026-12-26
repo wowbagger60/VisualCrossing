@@ -1,0 +1,43 @@
+# VisualCrossing View · VISV
+
+[English](README.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Português (Brasil)](README.pt.md)
+
+Cassanis Automation · IP-Symcon ≥ 8.1 · 1.0 Beta · Build 12
+
+[VisualCrossing](../README.fr.md) · [VisualCrossing](../VisualCrossing/README.fr.md)
+
+## Mise en service
+
+Créez **VisualCrossing View**, sélectionnez l’instance VISC, indiquez éventuellement le lieu et validez. Ajoutez la vue aux tuiles. Elle lit les cinq variables JSON sans exiger de variables individuelles ni de deuxième clé API.
+
+## Prévisions
+
+Touchez un jour pour déplier ou replier les prévisions horaires complètes. Faites défiler horizontalement et touchez une heure pour les détails. La verticale en pointillés suit l’heure locale, la courbe en tirets indique le ressenti. L’éclair dès 70 points signale un potentiel orageux. Touchez le symbole orange pour lire les alertes.
+
+Symcon gère le thème clair ou sombre. Réglez le paysage, la météo fixe ou animée, la courbe du ressenti et les marées dans l’instance.
+
+## Langues
+
+Associez une variable texte contenant `de`, `en`, `fr` ou `pt` (Brésil). Le choix vaut pour tous les clients de cette vue. Une valeur invalide rétablit la langue configurée. Pour des groupes indépendants, créez plusieurs vues sur la même instance VISC.
+
+Les libellés et termes courants sont traduits localement. Si les langues diffèrent, TextTranslator peut transmettre les descriptions, termes inconnus et alertes au service configuré, potentiellement payant. L’original reste affiché jusqu’à réception de la traduction du cache ou du service. Changer de langue ne relance aucune requête météo.
+
+[TextTranslator](https://github.com/wowbagger60/TextTranslator)
+
+## Station et cibles
+
+Associez des capteurs numériques dans les unités indiquées. Seules les conditions actuelles changent. Utilisez les mm/h pour la pluie. Le point de rosée mesuré prime, suivi du calcul à partir de la température et de l’humidité locales, puis de la valeur du fournisseur. En cas de retour au fournisseur, vérifiez `VariableUpdated`. Le délai par défaut est de 30 minutes. Zéro désactive le contrôle d’âge.
+
+Un appui exécute le script ciblé, même via un lien. Les autres cibles s’ouvrent avec `openObject`. Vérifiez les accès invités. 1 = aucune cible, 0 = racine.
+
+## Marées
+
+Associez une chaîne JSON mise à jour séparément. Utilisez des secondes Unix, pleine mer (1) ou basse mer (0) et des mètres par rapport au niveau de référence de la source. La courbe estimée relie les extrêmes opposés espacés de moins de neuf heures.
+
+```json
+[{"time":1798275420,"type":1,"height":0.81},{"time":1798297740,"type":0,"height":-0.7}]
+```
+
+## État
+
+102 prêt · 201 vérifier la source · 202 en attente de données complètes. `VISV_Refresh($id)` actualise la vue avec les données locales.

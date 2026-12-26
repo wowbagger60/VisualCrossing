@@ -1,0 +1,14 @@
+{
+    "id": "{F1ED509B-4E00-4439-B59A-319CE5F92147}",
+    "name": "VisualCrossing",
+    "type": 3,
+    "vendor": "Cassanis Automation",
+    "aliases": [
+        "Visual Crossing Weather"
+    ],
+    "parentRequirements": [],
+    "childRequirements": [],
+    "implemented": [],
+    "prefix": "VISC",
+    "url": "https://www.cassanisautomation.fr"
+}
