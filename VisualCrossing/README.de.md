@@ -4,9 +4,11 @@
 
 Cassanis Automation · IP-Symcon ≥ 8.1 · 1.0 Beta · Build 12
 
-[VisualCrossing](../README.de.md) · [VisualCrossingView](../VisualCrossingView/README.de.md)
+[VisualCrossing](../README.de.md) · [Visual Crossing View](../VisualCrossingView/README.de.md)
 
 ## Einrichtung
+
+Nach der Registrierung bei [Visual Crossing](https://www.visualcrossing.com/sign-up/) findest Du den kostenlosen API-Schlüssel in Deinem Benutzerkonto. Der Gratistarif umfasst derzeit 1’000 Wetterdatensätze pro Tag.
 
 1. **Visual Crossing Weather** anlegen und API-Schlüssel eintragen. Konfigurationsexporte vertraulich behandeln.
 2. Die beim Anlegen aus Location Control kopierten Koordinaten prüfen. Ohne Standort stehen beide auf 0.

@@ -518,7 +518,7 @@ function tick(){
 const timer=setInterval(()=>{if(visvHost.isConnected)tick();else{clearInterval(timer);watchHost.disconnect();sceneObserver.disconnect();clearInterval(windTimer);reduced.removeEventListener('change',motion);document.removeEventListener("visibilitychange",motion)}},1500);
 const n=(x,k=1)=>x==null?'–':Number(x).toFixed(k).replace('.',t(',','.')), deg=x=>n(x)+'°',time=s=>safe(s?.slice(0,5) || '–')||'–';
 const direction=x=>x==null?'':t('N NNO NO ONO O OSO SO SSO S SSW SW WSW W WNW NW NNW','N NNE NE ENE E ESE SE SSE S SSW SW WSW W WNW NW NNW').split(' ')[Math.round(x/22.5)%16];
-function icon(r,size=48){
+function icon(r,size=48,liveTime=null){
 let key=r.icon||'cloudy';
 const storm=key.startsWith('thunder-'),shower=key.includes('showers-');
 if(key==='thunder-rain')key='rain';
@@ -532,6 +532,15 @@ if(shower)key=key.endsWith('-night')?'partly-cloudy-night':'partly-cloudy-day';
 else if(storm)key='rain';
 else if(partial)key=(r!==day&&day.sunriseEpoch&&day.sunsetEpoch&&(r.datetimeEpoch<day.sunriseEpoch||r.datetimeEpoch>=day.sunsetEpoch))?'partly-cloudy-night':'partly-cloudy-day';
 else if(wet)key='rain';
+
+// The observation may precede sunrise or sunset. Forecast icons retain their own times.
+if(liveTime!==null && /^(clear|partly-cloudy)-(day|night)$/.test(key)){
+ const today=d.find(v=>v.datetimeEpoch<=liveTime&&liveTime<v.endEpoch);
+ const rise=today?.sunriseEpoch, set=today?.sunsetEpoch;
+ if(rise>0 && set>rise){
+  key=key.replace(/-(day|night)$/,liveTime>=rise && liveTime<set?'-day':'-night');
+ }
+}
 
 key=String(key||'cloudy');if(key==='snow'||key==='fog'||key==='wind')return '<svg width="'+size+'" height="'+size+'" viewBox="0 0 48 48"><text y="35" x="5" font-size="34" fill="#8bb8d6">'+({snow:'❄',fog:'≋',wind:'➳'})[key]+'</text></svg>';let night=key.includes('night'),rain=key==='rain',clear=key.startsWith('clear'),tr=clear?'translate(0 1)':'translate(-7 -5) scale(.92)';
 return '<svg width="'+size+'" height="'+size+'" viewBox="0 0 48 48" aria-hidden="true">'+(rain||key==='cloudy'?'':'<g transform="'+tr+'">'+(night?'<path d="M26 9A14 14 0 1 0 39 25Q22 29 26 9" fill="#a6bfe9"/>':'<circle cx="24" cy="23" r="10" fill="#ffbf37"/>'+Array.from({length:8},(_,i)=>'<path d="M24 5v4" transform="rotate('+45*i+' 24 23)" stroke="#f9ad24" stroke-width="2.6" stroke-linecap="round"/>').join(''))+'</g>')+(clear?'':'<path d="M14 36a8 8 0 0 1 0-16 12 12 0 0 1 23 3 7 7 0 0 1 0 14Z" fill="'+(rain?'#94b3d3':'#e2eef8')+'" stroke="#9ebdd6" stroke-width="1.2"/><path d="M9 29q0-7 8-7 6-15 17-4" fill="none" stroke="#fff" stroke-width="2.7" stroke-linecap="round"/>')+(wet&&snow?'<path d="M13 39v8m-3-6 6 4m0-4-6 4M24 39v8m-3-6 6 4m0-4-6 4M35 39v8m-3-6 6 4m0-4-6 4" stroke="#429fd3" stroke-width="1.8"/>':wet?'<path d="M16 40l-2 5m11-5-2 5m11-5-2 5" stroke="#2196df" stroke-width="3" stroke-linecap="round"/>':'')+(storm?'<path d="M26 21L16 35H23L19 46 34 30H27L32 21Z" fill="#ffbc28" stroke="#dc8000" stroke-width=".8"/>':r.severerisk>=70?'<path d="M40 9L30 25h7l-3 12 13-18h-7l4-10Z" fill="#ffb51b" stroke="#df7b00" stroke-width="1"/>':'')+'</svg>'}
@@ -770,7 +779,7 @@ function renderCurrent(provider){
  if(!$('art')){
   $('hero').innerHTML='<section class=scene><div id=reading></div><div id=art aria-hidden=true></div></section><div class=grid id=readings></div>';
  }
- $('reading').innerHTML='<div class=eyebrow>Aktuelles Wetter'+(active?'':' · '+time(c.datetime))+'</div><div class=weather><div class=big>'+n(c.temp,'temp' in local?1:0)+'<sup> °C</sup></div>'+icon(c,98)+'</div><strong>'+'<span data-provider>'+safe(c.displayConditions??c.conditions)+'</span>'+'</strong><p>Gefühlt '+n(c.feelslike)+' °C</p>';
+ $('reading').innerHTML='<div class=eyebrow>Aktuelles Wetter'+(active?'':' · '+time(c.datetime))+'</div><div class=weather><div class=big>'+n(c.temp,'temp' in local?1:0)+'<sup> °C</sup></div>'+icon(c,98,instant())+'</div><strong>'+'<span data-provider>'+safe(c.displayConditions??c.conditions)+'</span>'+'</strong><p>Gefühlt '+n(c.feelslike)+' °C</p>';
  $('readings').innerHTML=cells(list)+astro(d[0]?.datetime===state.today?d[0]:c);
  function target(node,field){
   const action=state.targets?.[field];

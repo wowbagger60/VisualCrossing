@@ -4,9 +4,11 @@
 
 Cassanis Automation · IP-Symcon ≥ 8.1 · 1.0 Beta · Build 12
 
-[VisualCrossing](../README.md) · [VisualCrossingView](../VisualCrossingView/README.md)
+[VisualCrossing](../README.md) · [Visual Crossing View](../VisualCrossingView/README.md)
 
 ## Configuration
+
+Sign up with [Visual Crossing](https://www.visualcrossing.com/sign-up/) to find your free API key in your account. The free plan currently includes 1,000 weather records per day.
 
 1. Create **Visual Crossing Weather** and enter your API key. Protect configuration exports.
 2. Verify latitude and longitude copied from Location Control at creation. Missing coordinates default to 0, 0.

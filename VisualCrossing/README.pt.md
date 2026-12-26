@@ -4,9 +4,11 @@
 
 Cassanis Automation · IP-Symcon ≥ 8.1 · 1.0 Beta · Build 12
 
-[VisualCrossing](../README.pt.md) · [VisualCrossingView](../VisualCrossingView/README.pt.md)
+[VisualCrossing](../README.pt.md) · [Visual Crossing View](../VisualCrossingView/README.pt.md)
 
 ## Configuração
+
+Após se cadastrar no [Visual Crossing](https://www.visualcrossing.com/sign-up/), você encontrará a chave gratuita da API na sua conta. O plano gratuito inclui atualmente 1.000 registros meteorológicos por dia.
 
 1. Crie **Visual Crossing Weather** e informe a chave da API. Proteja as exportações da configuração.
 2. Confira as coordenadas copiadas do Location Control na criação. Sem localização, ambas ficam em 0.

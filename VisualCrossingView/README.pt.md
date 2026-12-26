@@ -1,4 +1,4 @@
-# VisualCrossing View · VISV
+# Visual Crossing View · VISV
 
 [English](README.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Português (Brasil)](README.pt.md)
 
@@ -8,7 +8,7 @@ Cassanis Automation · IP-Symcon ≥ 8.1 · 1.0 Beta · Build 12
 
 ## Configuração
 
-Crie **VisualCrossing View**, selecione a instância VISC, informe o nome do local se desejar e aplique. Adicione a visualização ao painel. Ela usa as cinco variáveis JSON sem exigir variáveis individuais ou outra chave de API.
+Crie **Visual Crossing View**, selecione a instância VISC, informe o nome do local se desejar e aplique. Adicione a visualização ao painel. Ela usa as cinco variáveis JSON sem exigir variáveis individuais ou outra chave de API.
 
 ## Previsão
 
