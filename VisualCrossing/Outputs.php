@@ -158,6 +158,16 @@ trait VISCOutputs
                         IPS_SetPosition($id, $slot*100 + $pos);
                         $entry = ['id'=>$id,'group'=>$group,'slot'=>$slot,'key'=>$key,'unit'=>$unit];
                     }
+                    // Migrate only original Build 15 labels, once per variable.
+                    if (in_array($key, ['AlertAny', 'AlertAnyHeadline'], true) && empty($entry['upcomingLabel'])) {
+                        $old = $key === 'AlertAny'
+                            ? ['Warnings', 'Warnungen', 'Alertes', 'Alertas']
+                            : ['Warning headlines', 'Warnungen - Kurzfassung', 'Alertes - Résumé', 'Alertas - Resumo'];
+                        if (!$new && in_array(IPS_GetName($id), $old, true)) {
+                            IPS_SetName($id, $this->Translate($label));
+                        }
+                        $entry['upcomingLabel'] = true;
+                    }
                     // Only update an unchanged, previously installed module default.
                     $noMoon = !$new && in_array($key, ['moonriseEpoch','moonsetEpoch'], true) && GetValue($id) === 0;
                     if ($noMoon) {
@@ -260,28 +270,33 @@ trait VISCOutputs
     private function AlertValues(array $alerts, int $now): array
     {
         $tz = $this->GetTimezone();
-        $headlines = $texts = [];
+        $upcomingHeadlines = $headlines = $texts = [];
+        $upcoming = false;
         $count = 0;
         $next = null;
         foreach ($alerts as $alert) {
             $start = $this->AlertTime($alert, ['onset','effective'], $tz);
             $end = $this->AlertTime($alert, ['ends','expires'], $tz);
-            if ($end !== null && $end <= $now) {
+            if ($end !== null && ($end <= $now || ($start !== null && $end <= $start))) {
                 continue;
             }
             $boundary = $start > $now ? $start : $end;
             if ($boundary !== null && ($next === null || $next > $boundary)) {
                 $next = $boundary;
             }
-            if ($start > $now) {
-                continue;
-            }
-            $count++;
             $title = trim((string)($alert['headline'] ?? ''));
             if ($title === '') {
                 $title = trim((string)($alert['event'] ?? ''));
             }
             $title = str_replace(["\r\n","\r","\n"], ' ', $title);
+            if ($start !== null && $start > $now) {
+                $upcoming = true;
+                if ($title !== '') {
+                    $upcomingHeadlines[] = $title;
+                }
+                continue;
+            }
+            $count++;
             if ($title !== '') {
                 $headlines[] = $title;
             }
@@ -302,7 +317,8 @@ trait VISCOutputs
             }
         }
         $this->SetTimerInterval('AlertTimer', $next === null ? 0 : min(86400, max(1, $next - $now)) * 1000);
-        return ['AlertActive'=>$count > 0, 'AlertCount'=>$count,
+        return ['AlertAnyHeadline'=>implode("\n", $upcomingHeadlines), 'AlertAny'=>$upcoming,
+                'AlertActive'=>$count > 0, 'AlertCount'=>$count,
                 'AlertHeadline'=>implode("\n", $headlines), 'AlertText'=>implode("\n\n", $texts)];
     }
 

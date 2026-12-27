@@ -109,7 +109,9 @@
             "W": "W",
             "WNW": "WNW",
             "NW": "NW",
-            "NNW": "NNW"
+            "NNW": "NNW",
+            "Upcoming warnings": "Angekündigte Warnungen",
+            "Upcoming warning headlines": "Angekündigte Warnungen - Kurzfassung"
         },
         "fr": {
             "Timestamp": "Horodatage",
@@ -220,7 +222,9 @@
             "W": "O",
             "WNW": "ONO",
             "NW": "NO",
-            "NNW": "NNO"
+            "NNW": "NNO",
+            "Upcoming warnings": "Alertes à venir",
+            "Upcoming warning headlines": "Alertes à venir - Résumé"
         },
         "pt": {
             "Timestamp": "Data e hora",
@@ -331,7 +335,9 @@
             "W": "O",
             "WNW": "ONO",
             "NW": "NO",
-            "NNW": "NNO"
+            "NNW": "NNO",
+            "Upcoming warnings": "Alertas futuros",
+            "Upcoming warning headlines": "Alertas futuros - Resumo"
         }
     }
 }

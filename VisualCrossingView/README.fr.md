@@ -2,15 +2,17 @@
 
 [English](README.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Português (Brasil)](README.pt.md)
 
-Cassanis Automation · IP-Symcon ≥ 8.1 · 1.0 Beta · Build 14
+Cassanis Automation · IP-Symcon ≥ 8.1 · 1.0 Beta · Build 17
 
 [VisualCrossing](../README.fr.md) · [VisualCrossing](../VisualCrossing/README.fr.md)
 
 ## Mise en service
 
-Créez **Visual Crossing View**, sélectionnez l’instance VISC, indiquez éventuellement le lieu et validez. Ajoutez la vue aux tuiles. Elle lit les cinq variables JSON sans exiger de variables individuelles ni de deuxième clé API.
+Créez **Visual Crossing View**, sélectionnez l’instance VISC et validez. Ajoutez la vue aux tuiles. Elle lit les cinq variables JSON sans exiger de variables individuelles ni de deuxième clé API.
 
 **Couleur des panneaux** – Standard conserve le bleu des mesures. Météo actuelle uniquement applique les couleurs du paysage aux mesures. Tous les panneaux peuvent recevoir une teinte légère (par défaut) ou soutenue. Mer et Collines sont désormais distincts. Le choix Mer / Collines devient Mer.
+
+**Nombre de jours de prévision** – 0 masque les prévisions, 1 affiche la journée en cours, 15 est la valeur par défaut. La météo actuelle et les marées restent disponibles. Utilisez le titre de la tuile pour le lieu. Le bouton orange en haut à droite ouvre les alertes. Après deux échecs consécutifs, la dernière mise à jour réussie apparaît en heure locale. Le plein écran est pris en charge dès Symcon 9.1.
 
 ## Prévisions
 

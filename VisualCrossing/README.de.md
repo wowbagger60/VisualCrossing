@@ -2,7 +2,7 @@
 
 [English](README.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Português (Brasil)](README.pt.md)
 
-Cassanis Automation · IP-Symcon ≥ 8.1 · 1.0 Beta · Build 14
+Cassanis Automation · IP-Symcon ≥ 8.1 · 1.0 Beta · Build 17
 
 [VisualCrossing](../README.de.md) · [Visual Crossing View](../VisualCrossingView/README.de.md)
 
@@ -41,6 +41,8 @@ if (is_array($now) && isset($now['temp'])) {
 Felder je Gruppe wählen. Slot 0 steht für die laufende Stunde oder heute (bis 72 Stunden und 15 Tage). Abgewählte Variablen bleiben ohne Updates erhalten. Eigene Darstellungen bleiben bestehen. Fehlende Werte behalten meist den letzten Stand, auch beim Slotwechsel. Für Aktualität JSON prüfen. Explizit leere Böenwerte (null) ergeben 0, fehlende Mondereignisse Zeitstempel 0.
 
 Für die Startseite liefert `Alerts_AlertHeadline` die Kurzfassung und `Alerts_AlertText` die Details. `Alerts_AlertActive` und `Alerts_AlertCount` beziehen sich auf aktive Warnungen beim Abruf. Die Abdeckung hängt vom Anbieter ab.
+
+**Angekündigte Warnungen** und **Angekündigte Warnungen - Kurzfassung** enthalten nur Meldungen mit künftigem Beginn. Ab Beginn zählen sie zu den aktiven Warnungen. (`Alerts_AlertAny`, `Alerts_AlertAnyHeadline`)
 
 ## Status
 

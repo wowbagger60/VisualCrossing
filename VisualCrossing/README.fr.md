@@ -2,7 +2,7 @@
 
 [English](README.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Português (Brasil)](README.pt.md)
 
-Cassanis Automation · IP-Symcon ≥ 8.1 · 1.0 Beta · Build 14
+Cassanis Automation · IP-Symcon ≥ 8.1 · 1.0 Beta · Build 17
 
 [VisualCrossing](../README.fr.md) · [Visual Crossing View](../VisualCrossingView/README.fr.md)
 
@@ -41,6 +41,8 @@ Remplacez 12345 par l’ID de l’instance. Les lectures renvoient un tableau ou
 Choisissez les champs par groupe. Le rang 0 représente l’heure en cours ou aujourd’hui (72 heures et 15 jours maximum). Les variables désélectionnées restent sans mise à jour. Les présentations personnalisées sont conservées. Une valeur absente conserve généralement la précédente, même au changement de période. Vérifiez le JSON. Une rafale à null donne 0, un événement lunaire absent donne un horodatage de 0.
 
 Pour l’accueil, utilisez `Alerts_AlertHeadline` pour les titres et `Alerts_AlertText` pour les détails. `Alerts_AlertActive` et `Alerts_AlertCount` indiquent les alertes actives lors de la requête. La couverture dépend du fournisseur.
+
+**Alertes à venir** et **Alertes à venir - Résumé** incluent uniquement les alertes dont le début est à venir. Dès leur début, elles passent aux alertes en cours. (`Alerts_AlertAny`, `Alerts_AlertAnyHeadline`)
 
 ## État
 

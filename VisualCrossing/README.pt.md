@@ -2,7 +2,7 @@
 
 [English](README.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Português (Brasil)](README.pt.md)
 
-Cassanis Automation · IP-Symcon ≥ 8.1 · 1.0 Beta · Build 14
+Cassanis Automation · IP-Symcon ≥ 8.1 · 1.0 Beta · Build 17
 
 [VisualCrossing](../README.pt.md) · [Visual Crossing View](../VisualCrossingView/README.pt.md)
 
@@ -41,6 +41,8 @@ Substitua 12345 pelo ID da instância. As leituras retornam arrays ou `false`. S
 Escolha os campos por grupo. A posição 0 indica a hora atual ou hoje (até 72 horas e 15 dias). Variáveis desmarcadas deixam de receber atualizações. As apresentações personalizadas são mantidas. Em geral, dados ausentes mantêm o valor anterior mesmo na troca de período. Confira o JSON. Rajadas com valor null resultam em 0 e eventos lunares ausentes usam timestamp 0.
 
 Na página inicial, use `Alerts_AlertHeadline` para títulos e `Alerts_AlertText` para detalhes. `Alerts_AlertActive` e `Alerts_AlertCount` refletem os alertas ativos na consulta. A cobertura depende do fornecedor.
+
+**Alertas futuros** e **Alertas futuros - Resumo** incluem apenas avisos com início no futuro. No horário de início, passam para os alertas ativos. (`Alerts_AlertAny`, `Alerts_AlertAnyHeadline`)
 
 ## Estado
 

@@ -7,9 +7,11 @@
             "moduleID": "{F1ED509B-4E00-4439-B59A-319CE5F92147}"
         },
         {
-            "type": "ValidationTextBox",
-            "name": "LocationName",
-            "caption": "Location name"
+            "type": "NumberSpinner",
+            "name": "ForecastDays",
+            "caption": "Number of forecast days (0 hides forecast)",
+            "minimum": 0,
+            "maximum": 15
         },
         {
             "type": "Select",

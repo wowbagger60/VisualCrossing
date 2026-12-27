@@ -2,7 +2,7 @@
 
 [English](README.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Português (Brasil)](README.pt.md)
 
-Cassanis Automation · IP-Symcon ≥ 8.1 · 1.0 Beta · Build 14
+Cassanis Automation · IP-Symcon ≥ 8.1 · 1.0 Beta · Build 17
 
 [VisualCrossing](../README.md) · [Visual Crossing View](../VisualCrossingView/README.md)
 
@@ -41,6 +41,8 @@ Replace 12345 with your instance ID. Reads return arrays or `false`. Without a t
 Select fields by group. Slot 0 means the current hour or today (up to 72 hours and 15 days). Deselected variables stop updating. Custom presentations are preserved. Missing readings generally retain the last value even when slots advance. Check JSON for freshness. Explicit null gusts become 0, missing moon events use timestamp 0.
 
 For a home page, use `Alerts_AlertHeadline` for short messages and `Alerts_AlertText` for details. `Alerts_AlertActive` and `Alerts_AlertCount` reflect active warnings at refresh time. Coverage depends on the provider.
+
+**Upcoming warnings** and **Upcoming warning headlines** include only warnings with a future start time. At that time they move to the active warnings. (`Alerts_AlertAny`, `Alerts_AlertAnyHeadline`)
 
 ## Status
 

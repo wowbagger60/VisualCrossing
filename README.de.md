@@ -2,7 +2,7 @@
 
 [English](README.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Português (Brasil)](README.pt.md)
 
-Cassanis Automation · IP-Symcon ≥ 8.1 · 1.0 Beta · Build 14
+Cassanis Automation · IP-Symcon ≥ 8.1 · 1.0 Beta · Build 17
 
 Pro Standort genügt eine Wetterinstanz. Mehrere Kacheln können dieselbe Prognose mit jeweils eigener Sprache, Sensorwahl und Landschaft zeigen.
 

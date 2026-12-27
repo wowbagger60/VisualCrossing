@@ -621,6 +621,16 @@
                     "type": "CheckBox",
                     "name": "Alerts_AlertText",
                     "caption": "Active warning texts"
+                },
+                {
+                    "type": "CheckBox",
+                    "name": "Alerts_AlertAny",
+                    "caption": "Upcoming warnings"
+                },
+                {
+                    "type": "CheckBox",
+                    "name": "Alerts_AlertAnyHeadline",
+                    "caption": "Upcoming warning headlines"
                 }
             ]
         }

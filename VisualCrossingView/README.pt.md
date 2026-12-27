@@ -2,15 +2,17 @@
 
 [English](README.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Português (Brasil)](README.pt.md)
 
-Cassanis Automation · IP-Symcon ≥ 8.1 · 1.0 Beta · Build 14
+Cassanis Automation · IP-Symcon ≥ 8.1 · 1.0 Beta · Build 17
 
 [VisualCrossing](../README.pt.md) · [VisualCrossing](../VisualCrossing/README.pt.md)
 
 ## Configuração
 
-Crie **Visual Crossing View**, selecione a instância VISC, informe o nome do local se desejar e aplique. Adicione a visualização ao painel. Ela usa as cinco variáveis JSON sem exigir variáveis individuais ou outra chave de API.
+Crie **Visual Crossing View**, selecione a instância VISC e aplique. Adicione a visualização ao painel. Ela usa as cinco variáveis JSON sem exigir variáveis individuais ou outra chave de API.
 
 **Cores dos cartões** – Padrão mantém o azul das medições. Apenas condições atuais aplica as cores da paisagem às medições. Todos os cartões podem ter um tom suave (padrão) ou intenso. Mar e Colinas são opções separadas. A seleção anterior Mar / Colinas passa a ser Mar.
+
+**Dias de previsão** – 0 oculta a previsão, 1 mostra hoje e 15 é o padrão. As condições atuais e as marés continuam disponíveis. Use o título do cartão para o local. O botão laranja no canto superior direito abre os alertas. Após duas falhas consecutivas, aparece a última atualização bem-sucedida no horário local. Tela cheia disponível a partir do Symcon 9.1.
 
 ## Previsão
 

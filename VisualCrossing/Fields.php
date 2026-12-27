@@ -37,6 +37,8 @@ trait VISCFields
         'conditions' => ['text', 'Conditions'],
         'icon' => ['icon', 'Weather icon'],
         'description' => ['text', 'Description'],
+        'AlertAny' => ['bool', 'Upcoming warnings'],
+        'AlertAnyHeadline' => ['text', 'Upcoming warning headlines'],
         'AlertActive' => ['bool', 'Active warning'],
         'AlertHeadline' => ['text', 'Active warning headlines'],
         'AlertText' => ['text', 'Active warning texts'],
@@ -52,6 +54,6 @@ trait VISCFields
         'Current' => ['datetimeEpoch', 'temp', 'feelslike', 'humidity', 'dew', 'precip', 'precipprob', 'preciptype', 'snow', 'snowdepth', 'windspeed', 'windgust', 'winddir', 'pressure', 'cloudcover', 'visibility', 'sunriseEpoch', 'sunsetEpoch', 'moonriseEpoch', 'moonsetEpoch', 'moonphase', 'MoonPhaseText', 'solarradiation', 'solarenergy', 'uvindex', 'conditions', 'icon'],
         'Hourly' => ['datetimeEpoch', 'temp', 'feelslike', 'humidity', 'dew', 'precip', 'precipprob', 'preciptype', 'snow', 'snowdepth', 'windspeed', 'windgust', 'winddir', 'pressure', 'cloudcover', 'visibility', 'solarradiation', 'solarenergy', 'uvindex', 'severerisk', 'conditions', 'icon'],
         'Daily' => ['datetimeEpoch', 'temp', 'tempmin', 'tempmax', 'feelslike', 'feelslikemin', 'feelslikemax', 'humidity', 'dew', 'precip', 'precipprob', 'precipcover', 'preciptype', 'snow', 'snowdepth', 'windspeed', 'windgust', 'winddir', 'pressure', 'cloudcover', 'visibility', 'sunriseEpoch', 'sunsetEpoch', 'moonriseEpoch', 'moonsetEpoch', 'moonphase', 'MoonPhaseText', 'solarradiation', 'solarenergy', 'uvindex', 'severerisk', 'conditions', 'icon', 'description'],
-        'Alerts' => ['AlertActive', 'AlertCount', 'AlertHeadline', 'AlertText'],
+        'Alerts' => ['AlertActive', 'AlertCount', 'AlertHeadline', 'AlertText', 'AlertAny', 'AlertAnyHeadline'],
     ];
 }

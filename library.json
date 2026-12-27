@@ -2,11 +2,11 @@
     "id": "{B0CC7A39-19C7-419D-B310-284B6F0E264E}",
     "author": "Ulrich Schweizer",
     "name": "VisualCrossing",
-    "url": "https://www.github.com/wowbagger60/VisualCrossing",
+    "url": "https://github.com/wowbagger60/VisualCrossing",
     "compatibility": {
         "version": "8.1"
     },
     "version": "1.0",
-    "build": 14,
+    "build": 17,
     "date": 1798329600
 }

@@ -160,13 +160,14 @@ class VisualCrossing extends IPSModuleStrict
             $attempt = time();
             try {
                 $payload = $this->Parse($this->Fetch());
-                $payload['Metadata']['status'] = ['last_attempt'=>$attempt,'last_success'=>time(),'success'=>true,'error'=>''];
+                $payload['Metadata']['status'] = ['last_attempt'=>$attempt,'last_success'=>time(),'success'=>true,'consecutive_failures'=>0,'error'=>''];
                 $encoded = array_map([$this, 'Encode'], $payload);
             } catch (Throwable $e) {
                 $meta = $this->Metadata() ?: [];
                 $error = $e instanceof RuntimeException ? $e->getMessage() : 'Invalid response or transport error';
                 $meta['status'] = ['last_attempt'=>$attempt,'last_success'=>$meta['status']['last_success'] ?? 0,
-                                   'success'=>false,'error'=>$error];
+                                   'success'=>false,'consecutive_failures'=>(int)($meta['status']['consecutive_failures'] ?? 0) + 1,
+                                   'error'=>$error];
                 $this->SetValue('Metadata', $this->Encode($meta));
                 $this->SendDebug('Refresh', $error, 0);
                 if (in_array($e->getCode(), [401,403], true)) {

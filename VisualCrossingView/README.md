@@ -2,15 +2,17 @@
 
 [English](README.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Português (Brasil)](README.pt.md)
 
-Cassanis Automation · IP-Symcon ≥ 8.1 · 1.0 Beta · Build 14
+Cassanis Automation · IP-Symcon ≥ 8.1 · 1.0 Beta · Build 17
 
 [VisualCrossing](../README.md) · [VisualCrossing](../VisualCrossing/README.md)
 
 ## Setup
 
-Create **Visual Crossing View**, select the VISC instance, optionally enter a location name and apply. Add the view to the tile visualization. It reads the five JSON variables. No individual variables or second API key are required.
+Create **Visual Crossing View**, select the VISC instance and apply. Add the view to the tile visualization. It reads the five JSON variables. No individual variables or second API key are required.
 
 **Box colors** — Standard keeps the blue panels. Current weather only extends the landscape palette to the readings. All boxes can use a subtle tint (default) or a strong tint. Sea and Hills are separate landscapes. Existing Sea / Hills selections remain Sea.
+
+**Number of forecast days** – 0 hides the forecast, 1 shows today and 15 is the default. Current weather and optional tides remain visible. Use the Symcon tile title for the location. The orange button at the top right opens alerts. Two consecutive failed requests reveal the last successful update in local time. Symcon 9.1 and later retain the view in full screen.
 
 ## Forecast
 

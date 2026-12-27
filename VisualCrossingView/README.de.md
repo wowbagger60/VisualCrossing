@@ -2,15 +2,17 @@
 
 [English](README.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Português (Brasil)](README.pt.md)
 
-Cassanis Automation · IP-Symcon ≥ 8.1 · 1.0 Beta · Build 14
+Cassanis Automation · IP-Symcon ≥ 8.1 · 1.0 Beta · Build 17
 
 [VisualCrossing](../README.de.md) · [VisualCrossing](../VisualCrossing/README.de.md)
 
 ## Einrichtung
 
-**Visual Crossing View** anlegen, VISC-Instanz auswählen, optional Ortsnamen eintragen und übernehmen. View zur Kachelvisualisierung hinzufügen. Sie liest die fünf JSON-Variablen und benötigt weder Einzelvariablen noch einen zweiten API-Schlüssel.
+**Visual Crossing View** anlegen, VISC-Instanz auswählen und übernehmen. View zur Kachelvisualisierung hinzufügen. Sie liest die fünf JSON-Variablen und benötigt weder Einzelvariablen noch einen zweiten API-Schlüssel.
 
 **Farbgestaltung der Boxen** – Standard behält die blauen Messwertflächen bei. Nur aktuelles Wetter übernimmt die Landschaftsfarben auch für die Messwerte. Alle Boxen lassen sich dezent (Vorgabe) oder kräftig tönen. Meer und Hügel sind getrennt wählbar. Die bisherige Auswahl Meer / Hügel bleibt als Meer erhalten.
+
+**Anzahl Vorhersagetage** – 0 blendet die Vorhersage aus, 1 zeigt den heutigen Tag, 15 ist die Vorgabe. Aktuelles Wetter und optionale Gezeiten bleiben sichtbar. Den Ort bei Bedarf als Kacheltitel in Symcon eintragen. Die orange Schaltfläche rechts oben öffnet Wetterwarnungen. Nach zwei fehlgeschlagenen Abrufen in Folge erscheint der letzte erfolgreiche Abruf in Ortszeit. Ab Symcon 9.1 bleibt die Darstellung beim Maximieren erhalten.
 
 ## Vorhersage
 

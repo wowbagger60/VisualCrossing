@@ -32,7 +32,7 @@ class VisualCrossingView extends IPSModuleStrict
         $this->RegisterPropertyBoolean('ShowTideHeights', true);
         $this->RegisterPropertyInteger('Source', 0);
         $this->RegisterPropertyInteger('MaxAge', 30);
-        $this->RegisterPropertyString('LocationName', '');
+        $this->RegisterPropertyInteger('ForecastDays', 15);
         $this->RegisterPropertyString('UILanguage', 'auto');
         foreach (self::FIELDS as $key=>$range) {
             if ($key !== 'winddir') {
@@ -42,13 +42,13 @@ class VisualCrossingView extends IPSModuleStrict
         }
         $this->RegisterAttributeString('Watches', '[]');
         $this->RegisterTimer('AgeCheck', 0, 'VISV_CheckStation($_IPS["TARGET"]);');
-        $this->SetVisualizationType(1);
+        $this->SetVisualizationType(version_compare(IPS_GetKernelVersion(), '9.1', '>=') ? 2 : 1);
     }
 
     public function ApplyChanges(): void
     {
         parent::ApplyChanges();
-        $this->SetVisualizationType(1);
+        $this->SetVisualizationType(version_compare(IPS_GetKernelVersion(), '9.1', '>=') ? 2 : 1);
         $this->Refresh();
     }
 
@@ -82,17 +82,19 @@ class VisualCrossingView extends IPSModuleStrict
         }
         foreach (self::FIELDS as $field=>$range) {
             $id = $this->ReadPropertyInteger('Local_' . $field);
-            if ($id > 0 && IPS_VariableExists($id) && !isset($next[$id])) {
+            if ($id > 0 && IPS_VariableExists($id)) {
                 $next[$id] = true;
             }
         }
         $tide = $this->ReadPropertyBoolean('ShowTides') ? $this->ReadPropertyInteger('TidesID') : 0;
-        if ($tide > 0 && IPS_VariableExists($tide) && !isset($next[$tide])) {
+        if ($tide > 0 && IPS_VariableExists($tide)) {
             $next[$tide] = true;
         }
         foreach (self::FIELDS as $field=>$_) {
-            [$id] = $this->Target($field);
-            if ($id > 1) {
+            // Include configured links, intermediate links and the resolved destination.
+            $references = [];
+            $this->Target($field, $references);
+            foreach ($references as $id) {
                 $next[$id] ??= false;
             }
         }
@@ -123,7 +125,7 @@ class VisualCrossingView extends IPSModuleStrict
         $this->SetBuffer('MetadataID', (string)$watched);
     }
 
-    private function Target(string $field): array
+    private function Target(string $field, array &$references = []): array
     {
         if (!isset(self::FIELDS[$field]) || $field === 'winddir') {
             return [1, 0];
@@ -135,6 +137,7 @@ class VisualCrossingView extends IPSModuleStrict
         if ($id <= 1 || !IPS_ObjectExists($id)) {
             return [1, 0];
         }
+        $references[] = $id;
         $destination = $id;
         $visited = [];
         while (IPS_LinkExists($destination)) {
@@ -149,6 +152,7 @@ class VisualCrossingView extends IPSModuleStrict
             if ($destination === 1 || !IPS_ObjectExists($destination)) {
                 return [1, 0];
             }
+            $references[] = $destination;
         }
         return [$id, IPS_ScriptExists($destination) ? $destination : 0];
     }
@@ -260,7 +264,7 @@ class VisualCrossingView extends IPSModuleStrict
         $language = $this->DisplayLanguage();
         $payload = [
             'source'=>$source, 'now'=>$now, 'lang'=>$language,
-            'name'=>trim($this->ReadPropertyString('LocationName')) ?: ($source ? IPS_GetName($source) : 'VisualCrossing'),
+            'forecastDays'=>max(0, min(15, $this->ReadPropertyInteger('ForecastDays'))),
             'ready'=>false
         ] + $this->Station($now);
         if (count($ids) !== 5) {
