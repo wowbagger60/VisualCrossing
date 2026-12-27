@@ -2,7 +2,7 @@
 
 [English](README.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Português (Brasil)](README.pt.md)
 
-Cassanis Automation · IP-Symcon ≥ 8.1 · 1.0 Beta · Build 13
+Cassanis Automation · IP-Symcon ≥ 8.1 · 1.0 Beta · Build 14
 
 [VisualCrossing](../README.fr.md) · [Visual Crossing View](../VisualCrossingView/README.fr.md)
 

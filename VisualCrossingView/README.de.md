@@ -2,13 +2,15 @@
 
 [English](README.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Português (Brasil)](README.pt.md)
 
-Cassanis Automation · IP-Symcon ≥ 8.1 · 1.0 Beta · Build 13
+Cassanis Automation · IP-Symcon ≥ 8.1 · 1.0 Beta · Build 14
 
 [VisualCrossing](../README.de.md) · [VisualCrossing](../VisualCrossing/README.de.md)
 
 ## Einrichtung
 
 **Visual Crossing View** anlegen, VISC-Instanz auswählen, optional Ortsnamen eintragen und übernehmen. View zur Kachelvisualisierung hinzufügen. Sie liest die fünf JSON-Variablen und benötigt weder Einzelvariablen noch einen zweiten API-Schlüssel.
+
+**Farbgestaltung der Boxen** – Standard behält die blauen Messwertflächen bei. Nur aktuelles Wetter übernimmt die Landschaftsfarben auch für die Messwerte. Alle Boxen lassen sich dezent (Vorgabe) oder kräftig tönen. Meer und Hügel sind getrennt wählbar. Die bisherige Auswahl Meer / Hügel bleibt als Meer erhalten.
 
 ## Vorhersage
 

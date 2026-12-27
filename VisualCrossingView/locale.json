@@ -32,7 +32,6 @@
             "Tide curve": "Gezeitenkurve",
             "Tide heights": "Gezeitenhöhen",
             "Landscape": "Landschaft",
-            "Sea / Hills": "Meer / Hügel",
             "Mountains": "Berge",
             "Forest": "Wald",
             "Neutral": "Neutral",
@@ -47,7 +46,15 @@
             "Scripts and links to scripts execute on click. Other objects open in the visualization.": "Scripts und Links auf Scripts werden beim Antippen ausgeführt. Andere Objekte öffnen sich in der Visualisierung.",
             "Language variable (string)": "Sprachvariable (String)",
             "TextTranslator (optional)": "TextTranslator (optional)",
-            "Optional translation sends weather and alert texts to the configured service.": "Bei aktivierter Übersetzung werden Wetter- und Warntexte an den konfigurierten Dienst gesendet."
+            "Optional translation sends weather and alert texts to the configured service.": "Bei aktivierter Übersetzung werden Wetter- und Warntexte an den konfigurierten Dienst gesendet.",
+            "Sea": "Meer",
+            "Hills": "Hügel",
+            "Box colors": "Farbgestaltung der Boxen",
+            "Standard": "Standard",
+            "Current weather only": "Nur aktuelles Wetter",
+            "All boxes (subtle)": "Alle Boxen (dezent)",
+            "All boxes (strong)": "Alle Boxen (kräftig)",
+            "Use the selected landscape colors for the background of weather panels.": "Übernimmt die Farben der gewählten Landschaft für die Hintergrundflächen der Wetteranzeige."
         },
         "fr": {
             "Weather instance": "Instance météo",
@@ -81,7 +88,6 @@
             "Tide curve": "Courbe des marées",
             "Tide heights": "Hauteurs de marée",
             "Landscape": "Paysage",
-            "Sea / Hills": "Mer / Collines",
             "Mountains": "Montagnes",
             "Forest": "Forêt",
             "Neutral": "Neutre",
@@ -96,7 +102,15 @@
             "Scripts and links to scripts execute on click. Other objects open in the visualization.": "Un clic exécute les scripts et les liens vers des scripts. Les autres objets s’ouvrent dans la visualisation.",
             "Language variable (string)": "Variable de langue (texte)",
             "TextTranslator (optional)": "TextTranslator (facultatif)",
-            "Optional translation sends weather and alert texts to the configured service.": "La traduction envoie les textes météo et les alertes au service configuré."
+            "Optional translation sends weather and alert texts to the configured service.": "La traduction envoie les textes météo et les alertes au service configuré.",
+            "Sea": "Mer",
+            "Hills": "Collines",
+            "Box colors": "Couleur des panneaux",
+            "Standard": "Standard",
+            "Current weather only": "Météo actuelle uniquement",
+            "All boxes (subtle)": "Tous les panneaux (teinte légère)",
+            "All boxes (strong)": "Tous les panneaux (teinte soutenue)",
+            "Use the selected landscape colors for the background of weather panels.": "Applique les couleurs du paysage choisi à l’arrière-plan des panneaux météo."
         },
         "pt": {
             "Weather instance": "Instância meteorológica",
@@ -130,7 +144,6 @@
             "Tide curve": "Curva das marés",
             "Tide heights": "Alturas das marés",
             "Landscape": "Paisagem",
-            "Sea / Hills": "Mar / Colinas",
             "Mountains": "Montanhas",
             "Forest": "Floresta",
             "Neutral": "Neutro",
@@ -145,7 +158,15 @@
             "Scripts and links to scripts execute on click. Other objects open in the visualization.": "Scripts e links para scripts são executados ao tocar. Outros objetos são abertos na visualização.",
             "Language variable (string)": "Variável de idioma (texto)",
             "TextTranslator (optional)": "TextTranslator (opcional)",
-            "Optional translation sends weather and alert texts to the configured service.": "A tradução envia textos meteorológicos e alertas ao serviço configurado."
+            "Optional translation sends weather and alert texts to the configured service.": "A tradução envia textos meteorológicos e alertas ao serviço configurado.",
+            "Sea": "Mar",
+            "Hills": "Colinas",
+            "Box colors": "Cores dos cartões",
+            "Standard": "Padrão",
+            "Current weather only": "Apenas condições atuais",
+            "All boxes (subtle)": "Todos os cartões (suave)",
+            "All boxes (strong)": "Todos os cartões (intenso)",
+            "Use the selected landscape colors for the background of weather panels.": "Aplica as cores da paisagem escolhida ao fundo dos cartões de previsão e condições atuais."
         }
     }
 }

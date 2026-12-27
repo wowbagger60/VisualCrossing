@@ -58,16 +58,20 @@
             "caption": "Landscape",
             "options": [
                 {
-                    "caption": "Sea / Hills",
+                    "caption": "Sea",
                     "value": "sea"
                 },
                 {
-                    "caption": "Mountains",
-                    "value": "mountains"
+                    "caption": "Hills",
+                    "value": "hills"
                 },
                 {
                     "caption": "Forest",
                     "value": "forest"
+                },
+                {
+                    "caption": "Mountains",
+                    "value": "mountains"
                 },
                 {
                     "caption": "Neutral",
@@ -93,6 +97,33 @@
                     "value": "animated"
                 }
             ]
+        },
+        {
+            "type": "Select",
+            "name": "BoxColors",
+            "caption": "Box colors",
+            "options": [
+                {
+                    "caption": "Standard",
+                    "value": "standard"
+                },
+                {
+                    "caption": "Current weather only",
+                    "value": "current"
+                },
+                {
+                    "caption": "All boxes (subtle)",
+                    "value": "subtle"
+                },
+                {
+                    "caption": "All boxes (strong)",
+                    "value": "strong"
+                }
+            ]
+        },
+        {
+            "type": "Label",
+            "caption": "Use the selected landscape colors for the background of weather panels."
         },
         {
             "type": "CheckBox",

@@ -23,6 +23,7 @@ class VisualCrossingView extends IPSModuleStrict
         $this->RegisterTimer('TranslateTimer', 0, 'VISV_TranslatePending($_IPS["TARGET"]);');
         $this->RegisterPropertyString('Landscape', 'sea');
         $this->RegisterPropertyString('SceneMode', 'static');
+        $this->RegisterPropertyString('BoxColors', 'subtle');
         $this->RegisterPropertyBoolean('ShowTides', true);
         $this->RegisterPropertyInteger('TidesID', 0);
         $this->RegisterPropertyBoolean('ShowFeelsLike', true);
@@ -300,6 +301,7 @@ class VisualCrossingView extends IPSModuleStrict
             'targets'=>$this->Targets(),
             'Landscape'=>$this->ReadPropertyString('Landscape'),
             'SceneMode'=>$this->ReadPropertyString('SceneMode'),
+            'BoxColors'=>$this->ReadPropertyString('BoxColors'),
             'tides'=>$this->ReadPropertyBoolean('ShowTides') ? $this->Tides($now) : [],
             'ShowFeelsLike'=>$this->ReadPropertyBoolean('ShowFeelsLike'),
             'ShowTidesCurrent'=>$this->ReadPropertyBoolean('ShowTidesCurrent'),

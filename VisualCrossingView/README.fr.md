@@ -2,13 +2,15 @@
 
 [English](README.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Português (Brasil)](README.pt.md)
 
-Cassanis Automation · IP-Symcon ≥ 8.1 · 1.0 Beta · Build 13
+Cassanis Automation · IP-Symcon ≥ 8.1 · 1.0 Beta · Build 14
 
 [VisualCrossing](../README.fr.md) · [VisualCrossing](../VisualCrossing/README.fr.md)
 
 ## Mise en service
 
 Créez **Visual Crossing View**, sélectionnez l’instance VISC, indiquez éventuellement le lieu et validez. Ajoutez la vue aux tuiles. Elle lit les cinq variables JSON sans exiger de variables individuelles ni de deuxième clé API.
+
+**Couleur des panneaux** – Standard conserve le bleu des mesures. Météo actuelle uniquement applique les couleurs du paysage aux mesures. Tous les panneaux peuvent recevoir une teinte légère (par défaut) ou soutenue. Mer et Collines sont désormais distincts. Le choix Mer / Collines devient Mer.
 
 ## Prévisions
 
