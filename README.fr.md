@@ -2,7 +2,7 @@
 
 [English](README.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Português (Brasil)](README.pt.md)
 
-Cassanis Automation · IP-Symcon ≥ 8.1 · 1.0 Beta · Build 12
+Cassanis Automation · IP-Symcon ≥ 8.1 · 1.0 Beta · Build 13
 
 Une instance météo suffit par lieu. Plusieurs tuiles peuvent partager les prévisions avec des langues, des capteurs et des paysages différents.
 

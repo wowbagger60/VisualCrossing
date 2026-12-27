@@ -2,11 +2,11 @@
     "id": "{B0CC7A39-19C7-419D-B310-284B6F0E264E}",
     "author": "Ulrich Schweizer",
     "name": "VisualCrossing",
-    "url": "https://www.cassanisautomation.fr",
+    "url": "https://www.github.com/wowbagger60/VisualCrossing",
     "compatibility": {
         "version": "8.1"
     },
     "version": "1.0",
-    "build": 12,
+    "build": 13,
     "date": 1798243200
 }
