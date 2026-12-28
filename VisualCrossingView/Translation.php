@@ -82,7 +82,7 @@ trait VISVTranslation
             foreach ($records['Alerts'] as &$alert) {
                 foreach (['event','headline','description'] as $key) {
                     if (!empty($alert[$key]) && is_string($alert[$key])) {
-                        $translated = $lookup($alert[$key], 'Official weather alert. Preserve all places, times, numbers and units.');
+                        $translated = $lookup($alert[$key], 'Official weather warning or headline. Translate fully and faithfully. Preserve severity, certainty, affected areas, timing, quantities, units and protective instructions. Do not add advice or infer a warning level.');
                         if ($translated !== $alert[$key]) {
                             $alert['original'][$key] = $alert[$key];
                             $alert[$key] = $translated;
@@ -98,7 +98,7 @@ trait VISVTranslation
                 $parts = [];
                 foreach (explode(',', $record['conditions']) as $term) {
                     $term = trim($term);
-                    $parts[] = $dictionary[strtolower($term)] ?? $lookup($term, 'Short weather condition');
+                    $parts[] = $dictionary[strtolower($term)] ?? $lookup($term, 'Short weather condition for a compact weather tile. Use a concise, idiomatic meteorological label. Preserve intensity and precipitation type. Do not add a full sentence.');
                 }
                 $record['displayConditions'] = implode(', ', $parts);
             };
@@ -106,7 +106,7 @@ trait VISVTranslation
             foreach ($records['DailyForecast'] as &$day) {
                 $conditions($day);
                 if (!empty($day['description'])) {
-                    $day['description'] = $lookup($day['description'], 'Daily weather forecast. Preserve numbers and units.');
+                    $day['description'] = $lookup($day['description'], 'Daily weather forecast for a compact display. Use natural local weather terminology. Preserve timing, uncertainty, intensity, quantities and units. Distinguish precipitation amount, rate and probability. Do not convert units.');
                 }
             }
             unset($day);
@@ -142,7 +142,8 @@ trait VISVTranslation
                 $result = TEXTR_TranslateText($id, $text, $target, $context);
                 if (($result['Status'] ?? -1) !== 0 || !is_string($result['Text'] ?? null) || trim($result['Text']) === '') {
                     $status = $result['Status'] ?? -1;
-                    $this->SendDebug('TextTranslator', 'Status ' . $status, 0);
+                    $message = trim((string)($result['Message'] ?? ''));
+                    $this->SendDebug('TextTranslator', 'Status ' . $status . ($message === '' ? '' : ' - ' . $message), 0);
                     $delay = $status === 2 ? 15000 : 900000;
                     break;
                 }

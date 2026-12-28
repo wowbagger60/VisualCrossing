@@ -133,6 +133,11 @@
             "caption": "Feels like in hourly charts"
         },
         {
+            "type": "SelectVariable",
+            "name": "StationMonitorID",
+            "caption": "Station monitoring variable (optional)"
+        },
+        {
             "type": "NumberSpinner",
             "name": "MaxAge",
             "caption": "Maximum age in minutes (0 disables check)",

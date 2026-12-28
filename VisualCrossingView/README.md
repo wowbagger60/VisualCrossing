@@ -2,7 +2,7 @@
 
 [English](README.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Português (Brasil)](README.pt.md)
 
-Cassanis Automation · IP-Symcon ≥ 8.1 · 1.0 Beta · Build 17
+Cassanis Automation · IP-Symcon ≥ 8.1 · 1.0 Beta · Build 18
 
 [VisualCrossing](../README.md) · [VisualCrossing](../VisualCrossing/README.md)
 
@@ -26,11 +26,15 @@ Assign a string variable containing `de`, `en`, `fr` or `pt` (Brazil). All clien
 
 Labels and common conditions use local translations. If languages differ, optional TextTranslator can send descriptions, unknown terms and warnings to its configured service, which may charge for translation. The original appears until a cached or new translation arrives. Changing languages requires no new weather request.
 
+Match the source language to the Weather instance. For display language `pt`, configure the target code `pt-BR` in TextTranslator. Debug output includes the error status and message.
+
 [TextTranslator](https://github.com/wowbagger60/TextTranslator)
 
 ## Weather station and targets
 
 Assign numeric sensors in the units shown. Only current conditions change. Use mm/h for rain. Measured dew point takes priority, followed by calculation from local temperature and humidity, then provider data. Check `VariableUpdated` if readings revert to provider data. The default age limit is 30 minutes. Zero disables the age check.
+
+By default, the view checks the age of each reading separately. For stations that report changes only, select a regularly updated monitoring variable such as the station clock. Only its `VariableUpdated` timestamp matters. If it is missing or stale, the view uses provider data. Individual sensor failures can go undetected.
 
 Tapping a configured value executes scripts, including linked scripts. Other targets open via `openObject`. Review guest access. 1 = unset, 0 = root.
 

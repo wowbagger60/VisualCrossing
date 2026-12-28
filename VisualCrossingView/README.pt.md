@@ -2,7 +2,7 @@
 
 [English](README.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Português (Brasil)](README.pt.md)
 
-Cassanis Automation · IP-Symcon ≥ 8.1 · 1.0 Beta · Build 17
+Cassanis Automation · IP-Symcon ≥ 8.1 · 1.0 Beta · Build 18
 
 [VisualCrossing](../README.pt.md) · [VisualCrossing](../VisualCrossing/README.pt.md)
 
@@ -26,11 +26,15 @@ Associe uma variável de texto com `de`, `en`, `fr` ou `pt` (Brasil). A escolha 
 
 Rótulos e termos comuns são traduzidos localmente. Se os idiomas diferirem, o TextTranslator opcional pode enviar descrições, termos desconhecidos e alertas ao serviço configurado, que pode cobrar pela tradução. O original permanece até chegar a tradução do cache ou do serviço. A troca de idioma não gera outra consulta meteorológica.
 
+Use o mesmo idioma de origem da instância Weather. Para exibir `pt`, configure o destino `pt-BR` no TextTranslator. A depuração mostra o código e a mensagem de erro.
+
 [TextTranslator](https://github.com/wowbagger60/TextTranslator)
 
 ## Estação e destinos
 
 Associe sensores numéricos nas unidades indicadas. Apenas as condições atuais mudam. Use mm/h para chuva. O ponto de orvalho medido tem prioridade, seguido do cálculo pela temperatura e umidade locais e do valor do fornecedor. Se os dados voltarem ao fornecedor, confira `VariableUpdated`. O limite padrão é de 30 minutos. Zero desativa a verificação de idade.
+
+Por padrão, a visualização verifica cada medição separadamente. Para estações que só informam mudanças, selecione uma variável de monitoramento atualizada regularmente, como o relógio da estação. Apenas o horário `VariableUpdated` é usado. Se a variável estiver ausente ou desatualizada, a visualização usa os dados do provedor. Falhas de sensores individuais podem passar despercebidas.
 
 O toque executa scripts, inclusive por link. Outros destinos abrem com `openObject`. Confira o acesso de hóspedes. 1 = sem destino, 0 = raiz.
 

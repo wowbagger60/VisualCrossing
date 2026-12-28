@@ -2,7 +2,7 @@
 
 [English](README.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Português (Brasil)](README.pt.md)
 
-Cassanis Automation · IP-Symcon ≥ 8.1 · 1.0 Beta · Build 17
+Cassanis Automation · IP-Symcon ≥ 8.1 · 1.0 Beta · Build 18
 
 [VisualCrossing](../README.fr.md) · [VisualCrossing](../VisualCrossing/README.fr.md)
 
@@ -26,11 +26,15 @@ Associez une variable texte contenant `de`, `en`, `fr` ou `pt` (Brésil). Le cho
 
 Les libellés et termes courants sont traduits localement. Si les langues diffèrent, TextTranslator peut transmettre les descriptions, termes inconnus et alertes au service configuré, potentiellement payant. L’original reste affiché jusqu’à réception de la traduction du cache ou du service. Changer de langue ne relance aucune requête météo.
 
+Utilisez la même langue source que dans l’instance Weather. Pour afficher la langue `pt`, configurez la cible `pt-BR` dans TextTranslator. Le journal de débogage indique le code et le message d’erreur.
+
 [TextTranslator](https://github.com/wowbagger60/TextTranslator)
 
 ## Station et cibles
 
 Associez des capteurs numériques dans les unités indiquées. Seules les conditions actuelles changent. Utilisez les mm/h pour la pluie. Le point de rosée mesuré prime, suivi du calcul à partir de la température et de l’humidité locales, puis de la valeur du fournisseur. En cas de retour au fournisseur, vérifiez `VariableUpdated`. Le délai par défaut est de 30 minutes. Zéro désactive le contrôle d’âge.
+
+Par défaut, la vue vérifie chaque mesure séparément. Si la station ne signale que les changements, choisissez une variable de surveillance régulièrement actualisée, par exemple l’horloge de la station. Seul son horodatage `VariableUpdated` compte. Si elle manque ou devient obsolète, la vue utilise les données du fournisseur. Une panne isolée peut passer inaperçue.
 
 Un appui exécute le script ciblé, même via un lien. Les autres cibles s’ouvrent avec `openObject`. Vérifiez les accès invités. 1 = aucune cible, 0 = racine.
 

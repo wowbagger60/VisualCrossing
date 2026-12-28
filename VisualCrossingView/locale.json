@@ -54,7 +54,8 @@
             "All boxes (subtle)": "Alle Boxen (dezent)",
             "All boxes (strong)": "Alle Boxen (kräftig)",
             "Use the selected landscape colors for the background of weather panels.": "Übernimmt die Farben der gewählten Landschaft für die Hintergrundflächen der Wetteranzeige.",
-            "Number of forecast days (0 hides forecast)": "Anzahl Vorhersagetage (0 blendet die Vorhersage aus)"
+            "Number of forecast days (0 hides forecast)": "Anzahl Vorhersagetage (0 blendet die Vorhersage aus)",
+            "Station monitoring variable (optional)": "Überwachungsvariable der Wetterstation (optional)"
         },
         "fr": {
             "Weather instance": "Instance météo",
@@ -110,7 +111,8 @@
             "All boxes (subtle)": "Tous les panneaux (teinte légère)",
             "All boxes (strong)": "Tous les panneaux (teinte soutenue)",
             "Use the selected landscape colors for the background of weather panels.": "Applique les couleurs du paysage choisi à l’arrière-plan des panneaux météo.",
-            "Number of forecast days (0 hides forecast)": "Nombre de jours de prévision (0 masque les prévisions)"
+            "Number of forecast days (0 hides forecast)": "Nombre de jours de prévision (0 masque les prévisions)",
+            "Station monitoring variable (optional)": "Variable de surveillance de la station météo (facultative)"
         },
         "pt": {
             "Weather instance": "Instância meteorológica",
@@ -166,7 +168,8 @@
             "All boxes (subtle)": "Todos os cartões (suave)",
             "All boxes (strong)": "Todos os cartões (intenso)",
             "Use the selected landscape colors for the background of weather panels.": "Aplica as cores da paisagem escolhida ao fundo dos cartões de previsão e condições atuais.",
-            "Number of forecast days (0 hides forecast)": "Dias de previsão (0 oculta a previsão)"
+            "Number of forecast days (0 hides forecast)": "Dias de previsão (0 oculta a previsão)",
+            "Station monitoring variable (optional)": "Variável de monitoramento da estação meteorológica (opcional)"
         }
     }
 }

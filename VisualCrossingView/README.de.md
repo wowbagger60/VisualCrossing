@@ -2,7 +2,7 @@
 
 [English](README.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Português (Brasil)](README.pt.md)
 
-Cassanis Automation · IP-Symcon ≥ 8.1 · 1.0 Beta · Build 17
+Cassanis Automation · IP-Symcon ≥ 8.1 · 1.0 Beta · Build 18
 
 [VisualCrossing](../README.de.md) · [VisualCrossing](../VisualCrossing/README.de.md)
 
@@ -26,11 +26,15 @@ Stringvariable mit `de`, `en`, `fr` oder `pt` (Brasilien) zuweisen. Die Auswahl 
 
 Beschriftungen und geläufige Wetterbegriffe werden lokal übersetzt. Bei abweichender Sprache kann der optionale TextTranslator Beschreibungen, unbekannte Begriffe und Warnungen an seinen konfigurierten Dienst übermitteln. Dabei können Kosten entstehen. Bis eine Übersetzung aus dem Cache oder vom Dienst eintrifft, bleibt das Original sichtbar. Ein Sprachwechsel benötigt keinen weiteren Wetterabruf.
 
+Die Quellsprache muss zur Weather-Instanz passen. Für die Anzeigesprache `pt` im TextTranslator den Zielcode `pt-BR` konfigurieren. Fehler erscheinen mit Status und Meldung im Debug.
+
 [TextTranslator](https://github.com/wowbagger60/TextTranslator)
 
 ## Wetterstation und Klickziele
 
 Numerische Sensoren in den angegebenen Einheiten wählen. Nur das aktuelle Wetter ändert sich. Regenrate in mm/h zuweisen. Beim Taupunkt hat die Messung Vorrang, danach folgen die Berechnung aus lokaler Temperatur und Luftfeuchte und zuletzt der Anbieterwert. Bei Rückfall auf Anbieterdaten `VariableUpdated` prüfen. Die Altersgrenze beträgt standardmässig 30 Minuten. Null deaktiviert die Altersprüfung.
+
+Ohne Überwachungsvariable prüft die View jeden Messwert einzeln. Für Stationen, die nur Änderungen melden, eine regelmässig aktualisierte Variable wählen, etwa die Stationsuhr. Nur ihr Zeitpunkt `VariableUpdated` zählt. Bei fehlender oder veralteter Überwachungsvariable verwendet die View die Anbieterdaten. Der Ausfall einzelner Sensoren kann dabei unbemerkt bleiben.
 
 Antippen eines konfigurierten Werts führt Skripte und verlinkte Skripte aus. Andere Ziele öffnen sich über `openObject`. Gastzugriff prüfen. 1 = kein Ziel, 0 = Stammverzeichnis.
 

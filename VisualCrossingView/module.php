@@ -32,6 +32,7 @@ class VisualCrossingView extends IPSModuleStrict
         $this->RegisterPropertyBoolean('ShowTideHeights', true);
         $this->RegisterPropertyInteger('Source', 0);
         $this->RegisterPropertyInteger('MaxAge', 30);
+        $this->RegisterPropertyInteger('StationMonitorID', 1);
         $this->RegisterPropertyInteger('ForecastDays', 15);
         $this->RegisterPropertyString('UILanguage', 'auto');
         foreach (self::FIELDS as $key=>$range) {
@@ -85,6 +86,10 @@ class VisualCrossingView extends IPSModuleStrict
             if ($id > 0 && IPS_VariableExists($id)) {
                 $next[$id] = true;
             }
+        }
+        $monitor = $this->ReadPropertyInteger('StationMonitorID');
+        if ($monitor > 1 && IPS_VariableExists($monitor)) {
+            $next[$monitor] = true;
         }
         $tide = $this->ReadPropertyBoolean('ShowTides') ? $this->ReadPropertyInteger('TidesID') : 0;
         if ($tide > 0 && IPS_VariableExists($tide)) {
@@ -196,6 +201,12 @@ class VisualCrossingView extends IPSModuleStrict
     private function Station(int $now): array
     {
         $limit = max(0, $this->ReadPropertyInteger('MaxAge')) * 60;
+        // Only the update timestamp matters, even for string or boolean heartbeats.
+        $monitor = $this->ReadPropertyInteger('StationMonitorID');
+        $sharedUpdate = null;
+        if ($limit && $monitor > 1) {
+            $sharedUpdate = IPS_VariableExists($monitor) ? IPS_GetVariable($monitor)['VariableUpdated'] : 0;
+        }
         $values = $fallback = [];
         foreach (self::FIELDS as $field=>[$min,$max]) {
             $id = $this->ReadPropertyInteger('Local_' . $field);
@@ -207,8 +218,9 @@ class VisualCrossingView extends IPSModuleStrict
                 continue;
             }
             $meta = IPS_GetVariable($id);
-            $updated = $meta['VariableUpdated'];
-            if (!$updated || ($limit && $now - $updated > $limit) ||
+            $updated = $sharedUpdate ?? $meta['VariableUpdated'];
+            // Never use the initial value of a sensor that has never reported.
+            if (!$meta['VariableUpdated'] || ($limit && (!$updated || $now - $updated > $limit)) ||
                 !in_array($meta['VariableType'], [1,2], true)) {
                 continue;
             }

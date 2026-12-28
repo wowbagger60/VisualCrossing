@@ -27,6 +27,18 @@ trait VISCOutputs
         };
     }
 
+    // Keep disabled overrides explicit for the Symcon presentation editor.
+    private const OPTION_DEFAULTS = [
+        'IconActive'=>false, 'IconValue'=>'',
+        'ColorActive'=>false, 'ColorValue'=>-1,
+        'ContentColorActive'=>false, 'ContentColorValue'=>-1
+    ];
+    private const INTERVAL_DEFAULTS = self::OPTION_DEFAULTS + [
+        'PrefixActive'=>false, 'PrefixValue'=>'',
+        'SuffixActive'=>false, 'SuffixValue'=>'',
+        'DigitsActive'=>false, 'DigitsValue'=>0
+    ];
+
     private function LabelledValues(string $kind): array
     {
         $labels = [];
@@ -68,7 +80,7 @@ trait VISCOutputs
             if (isset($icons[$value])) {
                 $interval += ['IconActive'=>true, 'IconValue'=>$icons[$value]];
             }
-            $intervals[] = $interval;
+            $intervals[] = $interval + self::INTERVAL_DEFAULTS;
         }
         return [
             'PRESENTATION'=>VARIABLE_PRESENTATION_VALUE_PRESENTATION, 'DIGITS'=>0,
@@ -88,8 +100,8 @@ trait VISCOutputs
         if ($kind === 'bool') {
             return $p + [
                 'OPTIONS'=>$this->Encode([
-                    ['Value'=>false,'Caption'=>$this->Translate('No warning')],
-                    ['Value'=>true,'Caption'=>$this->Translate('Warning')]
+                    ['Value'=>false,'Caption'=>$this->Translate('No warning')] + self::OPTION_DEFAULTS,
+                    ['Value'=>true,'Caption'=>$this->Translate('Warning')] + self::OPTION_DEFAULTS
                 ])];
         }
         if ($kind === 'text') {
@@ -100,7 +112,7 @@ trait VISCOutputs
             for ($i=0; $i<=16; $i++) {
                 $label = $this->Translate(self::COMPASS[$i%16]);
                 $intervals[] = ['IntervalMinValue'=>max(0, $i*22.5-11.25),'IntervalMaxValue'=>min(360, $i*22.5+11.25),
-                    'ConstantActive'=>true,'ConstantValue'=>$label];
+                    'ConstantActive'=>true,'ConstantValue'=>$label] + self::INTERVAL_DEFAULTS;
             }
             return $p + ['INTERVALS_ACTIVE'=>true,'INTERVALS'=>$this->Encode($intervals)];
         }
