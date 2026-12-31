@@ -2,7 +2,7 @@
 
 [English](README.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Português (Brasil)](README.pt.md)
 
-Cassanis Automation · IP-Symcon ≥ 8.1 · 1.0 Beta · Build 18
+Cassanis Automation · IP-Symcon ≥ 8.1 · 1.0 Beta · Build 21
 
 [VisualCrossing](../README.pt.md) · [VisualCrossing](../VisualCrossing/README.pt.md)
 
@@ -15,6 +15,12 @@ Crie **Visual Crossing View**, selecione a instância VISC e aplique. Adicione a
 **Dias de previsão** – 0 oculta a previsão, 1 mostra hoje e 15 é o padrão. As condições atuais e as marés continuam disponíveis. Use o título do cartão para o local. O botão laranja no canto superior direito abre os alertas. Após duas falhas consecutivas, aparece a última atualização bem-sucedida no horário local. Tela cheia disponível a partir do Symcon 9.1.
 
 ## Previsão
+
+**Exibição da previsão** permite escolher apenas previsões diárias (padrão), tendência com previsões diárias ou apenas tendência. O gráfico recolhível mostra temperaturas mínimas e máximas, probabilidade e volume de precipitação, vento, rajadas e direção do vento. O modo padrão mostra valores diários. O detalhado inclui curvas horárias, noites sombreadas, hora atual, fases principais da Lua e a curva interpolada das marés quando disponível. Apenas a primeira abre a tendência se estiver visível ou o primeiro dia se estiver oculta. Nenhuma recolhe todas as seções. Todas abre todas as seções visíveis. Em telas estreitas, deslize na horizontal. Toque em um dia para ver o resumo e a previsão horária, se estiver completa. Zero dias oculta toda a previsão. Nenhuma consulta adicional é necessária.
+
+**Configurações avançadas**
+
+Modo de compatibilidade com IPSView — Opção de teste para IPSView. Desativa a tela cheia deste bloco a partir do Symcon 9.1.
 
 Toque no dia para abrir ou fechar a previsão horária completa. Deslize na horizontal e toque na hora para ver detalhes. A linha vertical tracejada indica a hora local e a curva tracejada mostra a sensação térmica. O raio a partir de 70 pontos indica potencial de tempestade. Toque no símbolo laranja para ler os alertas.
 

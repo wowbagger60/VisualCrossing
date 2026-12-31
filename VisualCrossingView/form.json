@@ -15,6 +15,59 @@
         },
         {
             "type": "Select",
+            "name": "ForecastMode",
+            "caption": "Forecast display",
+            "options": [
+                {
+                    "caption": "Daily forecasts only",
+                    "value": "daily"
+                },
+                {
+                    "caption": "Weather trend and daily forecasts",
+                    "value": "both"
+                },
+                {
+                    "caption": "Weather trend only",
+                    "value": "trend"
+                }
+            ]
+        },
+        {
+            "type": "Select",
+            "name": "TrendDetail",
+            "caption": "Weather trend detail",
+            "options": [
+                {
+                    "value": "standard",
+                    "caption": "Standard"
+                },
+                {
+                    "value": "detailed",
+                    "caption": "Detailed"
+                }
+            ]
+        },
+        {
+            "type": "Select",
+            "name": "InitialDetails",
+            "caption": "Details on opening",
+            "options": [
+                {
+                    "value": "none",
+                    "caption": "None"
+                },
+                {
+                    "value": "first",
+                    "caption": "First only"
+                },
+                {
+                    "value": "all",
+                    "caption": "All"
+                }
+            ]
+        },
+        {
+            "type": "Select",
             "name": "UILanguage",
             "caption": "Display language",
             "options": [
@@ -327,6 +380,21 @@
                     "type": "CheckBox",
                     "name": "ShowTideHeights",
                     "caption": "Tide heights"
+                }
+            ]
+        },
+        {
+            "type": "ExpansionPanel",
+            "caption": "Advanced settings",
+            "items": [
+                {
+                    "type": "CheckBox",
+                    "name": "IPSViewCompatibility",
+                    "caption": "IPSView compatibility mode"
+                },
+                {
+                    "type": "Label",
+                    "caption": "Test option for IPSView. Disables full-screen support for this tile in Symcon 9.1 and later."
                 }
             ]
         }

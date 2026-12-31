@@ -2,7 +2,7 @@
 
 [English](README.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Português (Brasil)](README.pt.md)
 
-Cassanis Automation · IP-Symcon ≥ 8.1 · 1.0 Beta · Build 18
+Cassanis Automation · IP-Symcon ≥ 8.1 · 1.0 Beta · Build 21
 
 [VisualCrossing](../README.de.md) · [VisualCrossing](../VisualCrossing/README.de.md)
 
@@ -15,6 +15,12 @@ Cassanis Automation · IP-Symcon ≥ 8.1 · 1.0 Beta · Build 18
 **Anzahl Vorhersagetage** – 0 blendet die Vorhersage aus, 1 zeigt den heutigen Tag, 15 ist die Vorgabe. Aktuelles Wetter und optionale Gezeiten bleiben sichtbar. Den Ort bei Bedarf als Kacheltitel in Symcon eintragen. Die orange Schaltfläche rechts oben öffnet Wetterwarnungen. Nach zwei fehlgeschlagenen Abrufen in Folge erscheint der letzte erfolgreiche Abruf in Ortszeit. Ab Symcon 9.1 bleibt die Darstellung beim Maximieren erhalten.
 
 ## Vorhersage
+
+Unter **Darstellung der Vorhersage** stehen «Nur Tagesprognosen» (Standard), «Wettertrend und Tagesprognosen» und «Nur Wettertrend» zur Wahl. Der aufklappbare Trend zeigt Temperaturspanne, Niederschlagswahrscheinlichkeit und -menge sowie Wind, Böen und Windrichtung über die eingestellte Tageszahl. Standard zeigt Tageswerte. Detailliert zeigt Stundenkurven, Nachtflächen, die aktuelle Zeit, Hauptmondphasen und bei vorhandenen Gezeitendaten eine interpolierte Kurve. Bei «Nur die oberste» öffnet sich allein der Wettertrend, sofern eingeblendet, sonst der erste Tag. «Keine» schliesst alle Bereiche, «Alle» öffnet alle eingeblendeten Bereiche. Auf schmalen Kacheln horizontal scrollen. Einen Tag antippen, um die Tageszeile und, falls vollständig vorhanden, die Stundenprognose zu öffnen. Bei 0 Tagen entfällt die gesamte Vorhersage. Es gibt keine zusätzlichen Wetterabfragen.
+
+**Erweiterte Einstellungen**
+
+IPSView-Kompatibilitätsmodus — Testoption für IPSView. Deaktiviert die Vollbildunterstützung dieser Kachel ab Symcon 9.1.
 
 Tageszeile antippen, um vollständige Stundenprognosen ein- oder auszuklappen. Horizontal scrollen und für Details eine Stunde antippen. Die vertikale Strichlinie zeigt die Ortszeit, die gestrichelte Temperaturkurve den gefühlten Wert. Ein Blitz ab 70 Punkten steht für Gewitterpotenzial. Warnungen über das orange Warnsymbol öffnen.
 

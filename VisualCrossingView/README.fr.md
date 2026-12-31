@@ -2,7 +2,7 @@
 
 [English](README.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Português (Brasil)](README.pt.md)
 
-Cassanis Automation · IP-Symcon ≥ 8.1 · 1.0 Beta · Build 18
+Cassanis Automation · IP-Symcon ≥ 8.1 · 1.0 Beta · Build 21
 
 [VisualCrossing](../README.fr.md) · [VisualCrossing](../VisualCrossing/README.fr.md)
 
@@ -15,6 +15,12 @@ Créez **Visual Crossing View**, sélectionnez l’instance VISC et validez. Ajo
 **Nombre de jours de prévision** – 0 masque les prévisions, 1 affiche la journée en cours, 15 est la valeur par défaut. La météo actuelle et les marées restent disponibles. Utilisez le titre de la tuile pour le lieu. Le bouton orange en haut à droite ouvre les alertes. Après deux échecs consécutifs, la dernière mise à jour réussie apparaît en heure locale. Le plein écran est pris en charge dès Symcon 9.1.
 
 ## Prévisions
+
+**Affichage des prévisions** propose les prévisions quotidiennes seules (par défaut), la tendance avec les prévisions quotidiennes ou la tendance seule. Le graphique repliable indique les températures minimales et maximales, la probabilité et la quantité de précipitations, le vent, les rafales et la direction du vent. Le mode standard affiche les valeurs quotidiennes. Le mode détaillé ajoute les courbes horaires, les nuits ombrées, l’heure actuelle, les principales phases lunaires et la courbe interpolée des marées si disponible. La première uniquement ouvre la tendance si elle est visible, sinon le premier jour. Aucune replie toutes les sections. Toutes ouvre toutes les sections visibles. Faites défiler horizontalement sur les petites tuiles. Touchez un jour pour afficher ses données et les prévisions horaires si elles sont complètes. Zéro jour masque les prévisions. Aucune requête météo supplémentaire.
+
+**Paramètres avancés**
+
+Mode de compatibilité IPSView — Option de test pour IPSView. Désactive le plein écran de cette tuile à partir de Symcon 9.1.
 
 Touchez un jour pour déplier ou replier les prévisions horaires complètes. Faites défiler horizontalement et touchez une heure pour les détails. La verticale en pointillés suit l’heure locale, la courbe en tirets indique le ressenti. L’éclair dès 70 points signale un potentiel orageux. Touchez le symbole orange pour lire les alertes.
 

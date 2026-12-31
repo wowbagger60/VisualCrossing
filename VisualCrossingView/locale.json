@@ -55,7 +55,20 @@
             "All boxes (strong)": "Alle Boxen (kräftig)",
             "Use the selected landscape colors for the background of weather panels.": "Übernimmt die Farben der gewählten Landschaft für die Hintergrundflächen der Wetteranzeige.",
             "Number of forecast days (0 hides forecast)": "Anzahl Vorhersagetage (0 blendet die Vorhersage aus)",
-            "Station monitoring variable (optional)": "Überwachungsvariable der Wetterstation (optional)"
+            "Station monitoring variable (optional)": "Überwachungsvariable der Wetterstation (optional)",
+            "Forecast display": "Darstellung der Vorhersage",
+            "Daily forecasts only": "Nur Tagesprognosen",
+            "Weather trend and daily forecasts": "Wettertrend und Tagesprognosen",
+            "Weather trend only": "Nur Wettertrend",
+            "Weather trend detail": "Detailgrad des Wettertrends",
+            "Detailed": "Detailliert",
+            "None": "Keine",
+            "First only": "Nur die oberste",
+            "All": "Alle",
+            "Advanced settings": "Erweiterte Einstellungen",
+            "IPSView compatibility mode": "IPSView-Kompatibilitätsmodus",
+            "Test option for IPSView. Disables full-screen support for this tile in Symcon 9.1 and later.": "Testoption für IPSView. Deaktiviert die Vollbildunterstützung dieser Kachel ab Symcon 9.1.",
+            "Details on opening": "Detailansicht beim Öffnen"
         },
         "fr": {
             "Weather instance": "Instance météo",
@@ -112,7 +125,20 @@
             "All boxes (strong)": "Tous les panneaux (teinte soutenue)",
             "Use the selected landscape colors for the background of weather panels.": "Applique les couleurs du paysage choisi à l’arrière-plan des panneaux météo.",
             "Number of forecast days (0 hides forecast)": "Nombre de jours de prévision (0 masque les prévisions)",
-            "Station monitoring variable (optional)": "Variable de surveillance de la station météo (facultative)"
+            "Station monitoring variable (optional)": "Variable de surveillance de la station météo (facultative)",
+            "Forecast display": "Affichage des prévisions",
+            "Daily forecasts only": "Prévisions quotidiennes seules",
+            "Weather trend and daily forecasts": "Tendance météo et prévisions quotidiennes",
+            "Weather trend only": "Tendance météo seule",
+            "Weather trend detail": "Détail de la tendance météo",
+            "Detailed": "Détaillé",
+            "None": "Aucune",
+            "First only": "La première uniquement",
+            "All": "Toutes",
+            "Advanced settings": "Paramètres avancés",
+            "IPSView compatibility mode": "Mode de compatibilité IPSView",
+            "Test option for IPSView. Disables full-screen support for this tile in Symcon 9.1 and later.": "Option de test pour IPSView. Désactive le plein écran de cette tuile à partir de Symcon 9.1.",
+            "Details on opening": "Détails à l’ouverture"
         },
         "pt": {
             "Weather instance": "Instância meteorológica",
@@ -169,7 +195,20 @@
             "All boxes (strong)": "Todos os cartões (intenso)",
             "Use the selected landscape colors for the background of weather panels.": "Aplica as cores da paisagem escolhida ao fundo dos cartões de previsão e condições atuais.",
             "Number of forecast days (0 hides forecast)": "Dias de previsão (0 oculta a previsão)",
-            "Station monitoring variable (optional)": "Variável de monitoramento da estação meteorológica (opcional)"
+            "Station monitoring variable (optional)": "Variável de monitoramento da estação meteorológica (opcional)",
+            "Forecast display": "Exibição da previsão",
+            "Daily forecasts only": "Apenas previsões diárias",
+            "Weather trend and daily forecasts": "Tendência do tempo e previsões diárias",
+            "Weather trend only": "Apenas tendência do tempo",
+            "Weather trend detail": "Detalhamento da tendência",
+            "Detailed": "Detalhado",
+            "None": "Nenhuma",
+            "First only": "Apenas a primeira",
+            "All": "Todas",
+            "Advanced settings": "Configurações avançadas",
+            "IPSView compatibility mode": "Modo de compatibilidade com IPSView",
+            "Test option for IPSView. Disables full-screen support for this tile in Symcon 9.1 and later.": "Opção de teste para IPSView. Desativa a tela cheia deste bloco a partir do Symcon 9.1.",
+            "Details on opening": "Detalhes ao abrir"
         }
     }
 }

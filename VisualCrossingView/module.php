@@ -24,6 +24,7 @@ class VisualCrossingView extends IPSModuleStrict
         $this->RegisterPropertyString('Landscape', 'sea');
         $this->RegisterPropertyString('SceneMode', 'static');
         $this->RegisterPropertyString('BoxColors', 'subtle');
+        $this->RegisterPropertyBoolean('IPSViewCompatibility', false);
         $this->RegisterPropertyBoolean('ShowTides', true);
         $this->RegisterPropertyInteger('TidesID', 0);
         $this->RegisterPropertyBoolean('ShowFeelsLike', true);
@@ -34,6 +35,9 @@ class VisualCrossingView extends IPSModuleStrict
         $this->RegisterPropertyInteger('MaxAge', 30);
         $this->RegisterPropertyInteger('StationMonitorID', 1);
         $this->RegisterPropertyInteger('ForecastDays', 15);
+        $this->RegisterPropertyString('TrendDetail', 'standard');
+        $this->RegisterPropertyString('InitialDetails', 'first');
+        $this->RegisterPropertyString('ForecastMode', 'daily');
         $this->RegisterPropertyString('UILanguage', 'auto');
         foreach (self::FIELDS as $key=>$range) {
             if ($key !== 'winddir') {
@@ -43,14 +47,22 @@ class VisualCrossingView extends IPSModuleStrict
         }
         $this->RegisterAttributeString('Watches', '[]');
         $this->RegisterTimer('AgeCheck', 0, 'VISV_CheckStation($_IPS["TARGET"]);');
-        $this->SetVisualizationType(version_compare(IPS_GetKernelVersion(), '9.1', '>=') ? 2 : 1);
+        $this->ConfigureVisualization();
     }
 
     public function ApplyChanges(): void
     {
         parent::ApplyChanges();
-        $this->SetVisualizationType(version_compare(IPS_GetKernelVersion(), '9.1', '>=') ? 2 : 1);
+        $this->ConfigureVisualization();
         $this->Refresh();
+    }
+
+    private function ConfigureVisualization(): void
+    {
+        $compatibility = $this->ReadPropertyBoolean('IPSViewCompatibility');
+        $type = !$compatibility && version_compare(IPS_GetKernelVersion(), '9.1', '>=') ? 2 : 1;
+        $this->SetVisualizationType($type);
+        $this->SendDebug('Visualization', sprintf('IPSViewCompatibility=%d, requested type=%d', $compatibility, $type), 0);
     }
 
     private function SourceID(): int
@@ -276,6 +288,9 @@ class VisualCrossingView extends IPSModuleStrict
         $language = $this->DisplayLanguage();
         $payload = [
             'source'=>$source, 'now'=>$now, 'lang'=>$language,
+            'trendDetail'=>$this->ReadPropertyString('TrendDetail'),
+            'initialDetails'=>$this->ReadPropertyString('InitialDetails'),
+            'forecastMode'=>$this->ReadPropertyString('ForecastMode'),
             'forecastDays'=>max(0, min(15, $this->ReadPropertyInteger('ForecastDays'))),
             'ready'=>false
         ] + $this->Station($now);

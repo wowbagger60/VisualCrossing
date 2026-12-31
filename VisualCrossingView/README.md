@@ -2,7 +2,7 @@
 
 [English](README.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Português (Brasil)](README.pt.md)
 
-Cassanis Automation · IP-Symcon ≥ 8.1 · 1.0 Beta · Build 18
+Cassanis Automation · IP-Symcon ≥ 8.1 · 1.0 Beta · Build 21
 
 [VisualCrossing](../README.md) · [VisualCrossing](../VisualCrossing/README.md)
 
@@ -15,6 +15,12 @@ Create **Visual Crossing View**, select the VISC instance and apply. Add the vie
 **Number of forecast days** – 0 hides the forecast, 1 shows today and 15 is the default. Current weather and optional tides remain visible. Use the Symcon tile title for the location. The orange button at the top right opens alerts. Two consecutive failed requests reveal the last successful update in local time. Symcon 9.1 and later retain the view in full screen.
 
 ## Forecast
+
+**Forecast display** offers Daily forecasts only (default), Weather trend and daily forecasts, or Weather trend only. The collapsible chart shows the temperature range, precipitation probability and amount, wind, gusts and direction for the selected number of days. Standard uses daily values. Detailed adds hourly curves, night shading, current time, main moon phases and an interpolated tide curve when tide data is available. First only opens just the trend if visible, otherwise the first day. None collapses all sections. All expands all visible sections. Scroll horizontally on narrow tiles. Tap a day to see the daily row and its hourly forecast if complete. Zero days hides the entire forecast. No extra weather requests are made.
+
+**Advanced settings**
+
+IPSView compatibility mode — Test option for IPSView. Disables full-screen support for this tile in Symcon 9.1 and later.
 
 Tap a day to toggle a complete hourly forecast. Scroll horizontally and tap an hour for details. The vertical dashed line tracks local time. The dashed temperature curve shows how it feels. A lightning badge from 70 points indicates thunderstorm potential. Open the orange warning symbol for actual alerts.
 
