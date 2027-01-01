@@ -16,7 +16,9 @@ Cassanis Automation · IP-Symcon ≥ 8.1 · 1.0 Beta · Build 21
 
 ## Vorhersage
 
-Unter **Darstellung der Vorhersage** stehen «Nur Tagesprognosen» (Standard), «Wettertrend und Tagesprognosen» und «Nur Wettertrend» zur Wahl. Der aufklappbare Trend zeigt Temperaturspanne, Niederschlagswahrscheinlichkeit und -menge sowie Wind, Böen und Windrichtung über die eingestellte Tageszahl. Standard zeigt Tageswerte. Detailliert zeigt Stundenkurven, Nachtflächen, die aktuelle Zeit, Hauptmondphasen und bei vorhandenen Gezeitendaten eine interpolierte Kurve. Bei «Nur die oberste» öffnet sich allein der Wettertrend, sofern eingeblendet, sonst der erste Tag. «Keine» schliesst alle Bereiche, «Alle» öffnet alle eingeblendeten Bereiche. Auf schmalen Kacheln horizontal scrollen. Einen Tag antippen, um die Tageszeile und, falls vollständig vorhanden, die Stundenprognose zu öffnen. Bei 0 Tagen entfällt die gesamte Vorhersage. Es gibt keine zusätzlichen Wetterabfragen.
+**Aktuelles Wetter**, **Wettertrend** und **Wetterprognose** lassen sich einzeln einblenden. Standardmässig sind aktuelles Wetter und Wetterprognose aktiv. Mit dem aktuellen Wetter verschwinden auch die Wetterwarnungen und die aktuelle Gezeitenanzeige. Ohne Auswahl bleibt die Kachel leer.
+
+Der aufklappbare Trend zeigt Temperaturspanne, Niederschlagswahrscheinlichkeit und -menge sowie Wind, Böen und Windrichtung über die eingestellte Tageszahl. Standard zeigt Tageswerte. Detailliert zeigt Stundenkurven, Nachtflächen, die aktuelle Zeit, Hauptmondphasen und bei vorhandenen Gezeitendaten eine interpolierte Kurve. Bei «Nur die oberste» öffnet sich allein der Wettertrend, sofern eingeblendet, sonst der erste Tag. «Keine» schliesst alle Bereiche, «Alle» öffnet alle eingeblendeten Bereiche. Auf schmalen Kacheln horizontal scrollen. Bei aktivierter Wetterprognose einen Tag im Trend antippen, um die Tageszeile und, falls vollständig vorhanden, die Stundenprognose zu öffnen. Bei 0 Tagen entfällt die gesamte Vorhersage. Es gibt keine zusätzlichen Wetterabfragen.
 
 **Erweiterte Einstellungen**
 

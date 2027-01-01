@@ -16,7 +16,9 @@ Créez **Visual Crossing View**, sélectionnez l’instance VISC et validez. Ajo
 
 ## Prévisions
 
-**Affichage des prévisions** propose les prévisions quotidiennes seules (par défaut), la tendance avec les prévisions quotidiennes ou la tendance seule. Le graphique repliable indique les températures minimales et maximales, la probabilité et la quantité de précipitations, le vent, les rafales et la direction du vent. Le mode standard affiche les valeurs quotidiennes. Le mode détaillé ajoute les courbes horaires, les nuits ombrées, l’heure actuelle, les principales phases lunaires et la courbe interpolée des marées si disponible. La première uniquement ouvre la tendance si elle est visible, sinon le premier jour. Aucune replie toutes les sections. Toutes ouvre toutes les sections visibles. Faites défiler horizontalement sur les petites tuiles. Touchez un jour pour afficher ses données et les prévisions horaires si elles sont complètes. Zéro jour masque les prévisions. Aucune requête météo supplémentaire.
+Activez séparément **Météo actuelle**, **Tendance météo** et **Prévisions météo**. La météo actuelle et les prévisions sont activées par défaut. Masquer la météo actuelle masque aussi les alertes et les marées actuelles. Sans sélection, la tuile reste vide.
+
+Le graphique repliable indique les températures minimales et maximales, la probabilité et la quantité de précipitations, le vent, les rafales et la direction du vent. Le mode standard affiche les valeurs quotidiennes. Le mode détaillé ajoute les courbes horaires, les nuits ombrées, l’heure actuelle, les principales phases lunaires et la courbe interpolée des marées si disponible. La première uniquement ouvre la tendance si elle est visible, sinon le premier jour. Aucune replie toutes les sections. Toutes ouvre toutes les sections visibles. Faites défiler horizontalement sur les petites tuiles. Si les prévisions météo sont activées, touchez un jour de la tendance pour afficher ses données et les prévisions horaires si elles sont complètes. Zéro jour masque les prévisions. Aucune requête météo supplémentaire.
 
 **Paramètres avancés**
 

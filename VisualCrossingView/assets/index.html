@@ -28,8 +28,9 @@ visvStyle.textContent+=`#trendHead,#key{display:flex;align-items:center;gap:12px
 #tray{overflow-x:auto;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
 #plot{position:relative;isolation:isolate}
 #plot>svg{display:block;font:600 13px system-ui}
-#plot button{position:absolute;top:0;bottom:0;background:none;border:none;display:flex;flex-direction:column;align-items:center;gap:4px;padding:9px 0;cursor:pointer;font:600 14px system-ui;color:var(--ink);border-radius:9px}
-#plot button span{color:var(--sub);font-size:11px;font-weight:500}
+#plot .trendLabel{position:absolute;top:0;bottom:0;background:none;border:none;display:flex;flex-direction:column;align-items:center;gap:4px;padding:9px 0;cursor:pointer;font:600 14px system-ui;color:var(--ink);border-radius:9px}
+#plot div.trendLabel{cursor:default}
+#plot .trendLabel span{color:var(--sub);font-size:11px;font-weight:500}
 #plot button:hover,#plot button:focus-visible,#plot button.chosen{box-shadow:inset 0 0 0 1.5px var(--accent);background:color-mix(in srgb,var(--accent) 7%,transparent)}
 #key{font-size:12px;color:var(--sub);padding:13px 16px;border-top:1px solid var(--line);gap:8px 18px}
 #key i{display:inline-block;width:19px;border-top:3px solid;margin-right:6px;vertical-align:middle}
@@ -527,7 +528,7 @@ const tideName=e=>e.type?t('Hochwasser','High tide'):t('Niedrigwasser','Low tide
 function drawTop(){
  const now=instant(),k=tides.findIndex(e=>e.time>now),a=tides[k-1],b=tides[k];
  const top=$('tideTop');
- if(!d.length||!tideOn()||state.ShowTidesCurrent===false||!b||b.time-now>86400){top.replaceChildren();return}
+ if(!state.showCurrent||!d.length||!tideOn()||state.ShowTidesCurrent===false||!b||b.time-now>86400){top.replaceChildren();return}
  const phase=a&&valid(a,b)?(b.type?t('Wasser steigt','Rising'):t('Wasser fällt','Falling')):t('Nächste Gezeit','Next tide');
  const m=Math.ceil((b.time-now)/60);
  top.innerHTML='<section class=tidebox><div class=next><small>'+phase+'</small><b class=seaInk>'+tideName(b)+' '+t('in')+' '+Math.floor(m/60)+'h '+m%60+'min</b></div>'+tides.slice(k,k+2).map(e=>'<div><small>'+tideName(e)+(e.time>=d[0].endEpoch?' · '+new Intl.DateTimeFormat(lang(),{weekday:'short',timeZone:state.tz}).format(e.time*1000):'')+'</small><b>'+labelT(e)+'</b> '+height(e)+'</div>').join('')+'<button id=plan>'+t('Alle Gezeiten','All tides')+'</button></section>';
@@ -896,7 +897,7 @@ function layer(name,key,build,seconds){
 }
 function paintScene(){
  const art=$('art');
- if(!art||!state.ready)return;
+ if(!art||!state.ready||!state.showCurrent)return;
  const land=Math.max(0,['sea','mountains','forest','neutral','hills'].indexOf(state.Landscape));
  const theme=landscapes[state.Landscape]||landscapes.sea;
  const dynamic=['weather','animated'].includes(state.SceneMode);
@@ -1121,25 +1122,24 @@ const trendWords={
  pt:['Tendência do tempo','Toque em um dia para ver detalhes','Anterior','Próximo','Hoje','Máxima','Mínima','Chance de chuva','Precipitação','Vento','Rajadas','Direção do vento']
 };
 function selectDay(i){
+ if(!state.showForecast)return;
  const a=$('days').children[i];
  if(!a)return;
  trendDay=d[i].datetime;
- $('days').hidden=false;
- for(const row of $('days').children)row.hidden=state.forecastMode==='trend'&&row!==a;
  if(!a.classList.contains('open')&&a.firstChild.tagName==='BUTTON')a.firstChild.click();
  [...$('plot').querySelectorAll('button')].forEach((el,j)=>el.classList.toggle('chosen',j===i));
  a.scrollIntoView({block:'nearest',behavior:reduced.matches?'instant':'smooth'});
 }
 function syncTrend(){
- const N=visibleDays(),only=state.forecastMode==='trend';
- if(!d.slice(0,N).some(day=>day.datetime===trendDay))trendDay=null;
- $('trend').hidden=!N||(!only&&state.forecastMode!=='both');
- $('days').hidden=only&&!trendDay;
- for(const row of $('days').children)row.hidden=only&&row.dataset.day!==trendDay;
+ const N=visibleDays();
+ if(!state.showForecast||!d.slice(0,N).some(day=>day.datetime===trendDay))trendDay=null;
+ $('trend').hidden=!N||!state.showTrend;
+ $('days').hidden=!N||!state.showForecast;
  if($('trend').hidden)return;
  const words=trendWords[state.lang]||trendWords.en;
  $('trendName').textContent=words[0];
- $('trendHint').textContent=words[1];
+ $('trendHint').hidden=!state.showForecast;
+ $('trendHint').textContent=state.showForecast?words[1]:'';
  [...$('nav').querySelectorAll('button')].forEach((el,i)=>el.setAttribute('aria-label',words[2+i]));
  plotTrend();
 }
@@ -1303,23 +1303,28 @@ function plotTrend(){
  const plot=$('plot');plot.style.width=W+'px';
  plot.innerHTML='<svg width="'+W+'" height="'+height+'">'+s+'</svg>';moveTrendTime(instant());
  days.forEach((r,i)=>{
-  const el=document.createElement('button'),dt=new Date(r.datetime+'T12:00Z');
+  const el=document.createElement(state.showForecast?'button':'div'),dt=new Date(r.datetime+'T12:00Z');
   el.style.cssText='left:'+i*dx+'px;width:'+dx+'px';
+  el.className='trendLabel';
   el.classList.toggle('chosen',r.datetime===trendDay);
   el.innerHTML=(r.datetime===state.today?words[4]:dt.toLocaleDateString(lang(),{weekday:'short',timeZone:'UTC'}))+'<span>'+date(r)+'</span>'+icon(r,38);
   el.title=[date(r,true),r.displayConditions||r.conditions,valid(r.winddir)?direction(r.winddir):''].filter(Boolean).join(' · ');
-  el.setAttribute('aria-label',el.title);el.onclick=()=>selectDay(i);plot.append(el);
+  el.setAttribute('aria-label',el.title);
+  if(state.showForecast)el.onclick=()=>selectDay(i);
+  plot.append(el);
  });
  bindScroll(tray,...$('nav').querySelectorAll('button'));
  $('key').innerHTML=[[A,'°C'],[B,'°C'],[B,'%',1],[B,'mm',2],[C,'km/h'],[D,'km/h',1]].map(([col,unit,k],i)=>'<span style="color:'+col+'"><i style="'+(k===1?'border-top-style:dashed':k===2?'border-width:9px;width:9px':'')+'"></i>'+(detailed&&i===0?t('Temperatur','Temperature'):words[5+i])+' · '+unit+'</span>').join('')+'<span>➤ '+words[11]+'</span>'+(hasSea?'<span style="color:var(--accent)"><i></i>'+t('Gezeiten','Tides')+'</span>':'');
 }
 
 function visibleDays(){
+ if(!state.showTrend&&!state.showForecast)return 0;
  return Math.max(0,Math.min(d.length,15,state.forecastDays??15));
 }
 function drawDays(previous){
  observers.forEach(o=>o.disconnect());observers=[];
  $('days').replaceChildren();
+ if(!state.showForecast)return;
  d.slice(0,visibleDays()).forEach((day,i)=>{
 const rows=h.filter(r=>r.datetimeEpoch>=day.datetimeEpoch&&r.datetimeEpoch<(day.endEpoch));
 const complete=rows.length>0&&rows[0].datetimeEpoch===day.datetimeEpoch&&rows.at(-1).datetimeEpoch+3600===(day.endEpoch)&&rows.every((r,j)=>!j||r.datetimeEpoch===rows[j-1].datetimeEpoch+3600);
@@ -1358,8 +1363,8 @@ if(complete){
  box.id='hours-'+i;head.setAttribute('aria-controls',box.id);
  head.setAttribute('aria-expanded','false');head.onclick=toggle;
  const saved=day.datetime===state.today&&state.today!==lastDay?null:previous.get(day.datetime);
- if((state.forecastMode!=='trend'||day.datetime===trendDay) &&
-    (saved?saved.open:state.initialDetails==='all'||(i===0&&state.forecastMode!=='both'&&state.initialDetails!=='none'))){
+ if(state.showForecast &&
+    (saved?saved.open:state.initialDetails==='all'||(i===0&&!state.showTrend&&state.initialDetails!=='none'))){
   toggle();if(saved?.left!=null){
    const scroller=box.querySelector('.scroll');
    scroller.scrollLeft=saved.left;
@@ -1394,7 +1399,7 @@ function handleMessage(raw){
  const same=packet.source===state.source;
  const detail=$('modal').open&&same?Number($('modal').dataset.epoch):null;
  const scrollY=window.scrollY;
- const preserve=same&&state.ready&&packet.initialDetails===state.initialDetails&&packet.forecastMode===state.forecastMode&&packet.forecastDays===state.forecastDays;
+ const preserve=same&&state.ready&&packet.initialDetails===state.initialDetails&&packet.showTrend===state.showTrend&&packet.showForecast===state.showForecast&&packet.forecastDays===state.forecastDays;
  if(full&&preserve)scope.querySelectorAll('article').forEach(a=>previous.set(a.dataset.day,{open:a.classList.contains('open'),left:a.querySelector('.scroll')?.scrollLeft}));
  state=full?packet:{...state,...packet};
  applyLandscape();
@@ -1402,9 +1407,10 @@ function handleMessage(raw){
  trigger.setAttribute('aria-label',t('Warnungen öffnen','Open warnings'));
  $('closeWarning').setAttribute('aria-label',t('Warnung schliessen','Close warning'));
  $('modal').querySelector('button').setAttribute('aria-label',t('Schliessen','Close'));
- $('currentPanel').hidden=!state.ready;
- $('hero').hidden=!state.ready;
+ $('currentPanel').hidden=!state.ready||!state.showCurrent;
+ $('hero').hidden=!state.ready||!state.showCurrent;
  if(!state.ready)$('forecast').hidden=true;
+ if(!state.showCurrent)$('tideTop').replaceChildren();
  if(!state.ready){$('tideTop').replaceChildren();
   $('stale').hidden=true;
   if($('modal').open)$('modal').close();hideWarning();trigger.hidden=true;
@@ -1412,12 +1418,12 @@ function handleMessage(raw){
  }
  local=state.local||{};
  if(full){
-  c=state.current;d=state.days;h=state.hours;alerts=state.alerts;
+  c=state.current;d=state.days;h=state.hours;alerts=state.showCurrent?state.alerts:[];
   trigger.hidden=!alerts.length;
   if(!bubble.hidden){hideWarning();if(alerts.length)trigger.click()}
   $('currentPanel').classList.toggle('alerting',!trigger.hidden);
   const stale=$('stale'),status=state.status||{};
-  stale.hidden=!(status.consecutive_failures>=2&&status.last_success>0&&status.success===false);
+  stale.hidden=(!state.showCurrent&&!visibleDays())||!(status.consecutive_failures>=2&&status.last_success>0&&status.success===false);
   stale.textContent=stale.hidden?'':({de:'Letzte erfolgreiche Aktualisierung',en:'Last successful update',fr:'Dernière mise à jour réussie',pt:'Última atualização bem-sucedida'})[state.lang]+' · '+new Intl.DateTimeFormat(lang(),{dateStyle:'medium',timeStyle:'short',timeZone:state.tz}).format(status.last_success*1000);
   const count=visibleDays();
   $('forecast').hidden=count===0;
@@ -1437,12 +1443,12 @@ function handleMessage(raw){
   if($('modal').open){
    const item=h.find(r=>r.datetimeEpoch===detail);
    const idx=d.findIndex(day=>day.datetimeEpoch<=detail&&detail<day.endEpoch);
-   if(item&&idx>=0)details(item,idx);else if(!detail&&same&&$('plan'))$('plan').click();else $('modal').close();
+   if(item&&idx>=0&&idx<count&&!$('days').hidden)details(item,idx);else if(!detail&&same&&$('plan'))$('plan').click();else $('modal').close();
   }
   scope.querySelectorAll('.row').forEach(translate);
 
  }
- renderCurrent(c);translate($('hero'));
+ if(state.showCurrent){renderCurrent(c);translate($('hero'))}
  if(full&&same)window.scrollTo(0,scrollY);
 }
 const initialPacket=/*VISV_DATA*/;

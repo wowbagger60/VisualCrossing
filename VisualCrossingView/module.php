@@ -37,7 +37,10 @@ class VisualCrossingView extends IPSModuleStrict
         $this->RegisterPropertyInteger('ForecastDays', 15);
         $this->RegisterPropertyString('TrendDetail', 'standard');
         $this->RegisterPropertyString('InitialDetails', 'first');
-        $this->RegisterPropertyString('ForecastMode', 'daily');
+        $this->RegisterPropertyString('ForecastMode', ''); // Legacy setting through build 21
+        $this->RegisterPropertyBoolean('ShowCurrent', true);
+        $this->RegisterPropertyBoolean('ShowTrend', false);
+        $this->RegisterPropertyBoolean('ShowForecast', true);
         $this->RegisterPropertyString('UILanguage', 'auto');
         foreach (self::FIELDS as $key=>$range) {
             if ($key !== 'winddir') {
@@ -53,6 +56,15 @@ class VisualCrossingView extends IPSModuleStrict
     public function ApplyChanges(): void
     {
         parent::ApplyChanges();
+        $legacy = $this->ReadPropertyString('ForecastMode');
+        if ($legacy !== '') {
+            IPS_SetProperty($this->InstanceID, 'ShowCurrent', true);
+            IPS_SetProperty($this->InstanceID, 'ShowTrend', in_array($legacy, ['trend', 'both'], true));
+            IPS_SetProperty($this->InstanceID, 'ShowForecast', $legacy !== 'trend');
+            IPS_SetProperty($this->InstanceID, 'ForecastMode', '');
+            IPS_ApplyChanges($this->InstanceID);
+            return;
+        }
         $this->ConfigureVisualization();
         $this->Refresh();
     }
@@ -290,7 +302,9 @@ class VisualCrossingView extends IPSModuleStrict
             'source'=>$source, 'now'=>$now, 'lang'=>$language,
             'trendDetail'=>$this->ReadPropertyString('TrendDetail'),
             'initialDetails'=>$this->ReadPropertyString('InitialDetails'),
-            'forecastMode'=>$this->ReadPropertyString('ForecastMode'),
+            'showCurrent'=>$this->ReadPropertyBoolean('ShowCurrent'),
+            'showTrend'=>$this->ReadPropertyBoolean('ShowTrend'),
+            'showForecast'=>$this->ReadPropertyBoolean('ShowForecast'),
             'forecastDays'=>max(0, min(15, $this->ReadPropertyInteger('ForecastDays'))),
             'ready'=>false
         ] + $this->Station($now);

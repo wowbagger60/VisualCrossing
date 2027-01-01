@@ -14,23 +14,19 @@
             "maximum": 15
         },
         {
-            "type": "Select",
-            "name": "ForecastMode",
-            "caption": "Forecast display",
-            "options": [
-                {
-                    "caption": "Daily forecasts only",
-                    "value": "daily"
-                },
-                {
-                    "caption": "Weather trend and daily forecasts",
-                    "value": "both"
-                },
-                {
-                    "caption": "Weather trend only",
-                    "value": "trend"
-                }
-            ]
+            "type": "CheckBox",
+            "name": "ShowCurrent",
+            "caption": "Current weather"
+        },
+        {
+            "type": "CheckBox",
+            "name": "ShowTrend",
+            "caption": "Weather trend"
+        },
+        {
+            "type": "CheckBox",
+            "name": "ShowForecast",
+            "caption": "Weather forecast"
         },
         {
             "type": "Select",

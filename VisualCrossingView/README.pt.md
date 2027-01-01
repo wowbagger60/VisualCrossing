@@ -16,7 +16,9 @@ Crie **Visual Crossing View**, selecione a instância VISC e aplique. Adicione a
 
 ## Previsão
 
-**Exibição da previsão** permite escolher apenas previsões diárias (padrão), tendência com previsões diárias ou apenas tendência. O gráfico recolhível mostra temperaturas mínimas e máximas, probabilidade e volume de precipitação, vento, rajadas e direção do vento. O modo padrão mostra valores diários. O detalhado inclui curvas horárias, noites sombreadas, hora atual, fases principais da Lua e a curva interpolada das marés quando disponível. Apenas a primeira abre a tendência se estiver visível ou o primeiro dia se estiver oculta. Nenhuma recolhe todas as seções. Todas abre todas as seções visíveis. Em telas estreitas, deslize na horizontal. Toque em um dia para ver o resumo e a previsão horária, se estiver completa. Zero dias oculta toda a previsão. Nenhuma consulta adicional é necessária.
+Selecione **Tempo atual**, **Tendência do tempo** e **Previsão do tempo** separadamente. O tempo atual e a previsão estão ativos por padrão. Ocultar o tempo atual também oculta os alertas e as marés atuais. Sem seleção, o bloco fica vazio.
+
+O gráfico recolhível mostra temperaturas mínimas e máximas, probabilidade e volume de precipitação, vento, rajadas e direção do vento. O modo padrão mostra valores diários. O detalhado inclui curvas horárias, noites sombreadas, hora atual, fases principais da Lua e a curva interpolada das marés quando disponível. Apenas a primeira abre a tendência se estiver visível ou o primeiro dia se estiver oculta. Nenhuma recolhe todas as seções. Todas abre todas as seções visíveis. Em telas estreitas, deslize na horizontal. Com a previsão do tempo ativada, toque em um dia na tendência para ver o resumo e a previsão horária, se estiver completa. Zero dias oculta toda a previsão. Nenhuma consulta adicional é necessária.
 
 **Configurações avançadas**
 
